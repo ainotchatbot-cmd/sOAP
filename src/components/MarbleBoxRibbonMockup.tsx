@@ -38,7 +38,7 @@ export const MarbleBoxRibbonMockup: React.FC<MarbleBoxRibbonMockupProps> = memo(
   return (
     <div
       className="relative w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 overflow-hidden select-none"
-      aria-label={`Interactive 3D marble coffret preview for ${setName} wrapped in ${ribbon.name} ribbon`}
+      aria-label={`Interactive marble coffret preview for ${setName} wrapped in ${ribbon.name} ribbon`}
     >
       <div
         aria-hidden="true"
@@ -54,7 +54,7 @@ export const MarbleBoxRibbonMockup: React.FC<MarbleBoxRibbonMockupProps> = memo(
           viewBox="0 0 380 212"
           className="w-full h-auto drop-shadow-[0_14px_18px_rgba(32,22,16,0.16)]"
           role="img"
-          aria-label={`3D Roman-grooved marble coffret box with ${ribbon.name} silk ribbon`}
+          aria-label={`Roman-grooved marble coffret box with ${ribbon.name} silk ribbon`}
         >
           <defs>
             {/* Stone Lid Surface */}

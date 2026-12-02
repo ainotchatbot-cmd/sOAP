@@ -63,39 +63,39 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     gentleBubbleSeal: 'GentleBubble',
     pairedBombId: 'bb-duo-mangifera-lumina',
     endSouvenir: '24k-yellow-gold',
-    endSouvenirEn: '24k Yellow Gold Leaf + Diagonal 3D Grooves',
-    endSouvenirTh: 'ทองคำเปลวแท้ 24K + ร่องสลักเฉียง 3 มิติ',
-    activeHeadlineEn: '5.0% Stabilized Vitamin C · Cold-Milled Alphonso Mango',
-    activeHeadlineTh: 'วิตามินซีเสถียร 5.0% · มะม่วงอัลฟองโซสกัดเย็น',
-    halfSplitNoteEn: '50% Translucent Sunlit Mango Jelly / 50% Opaque Jasmine Rice Sablé',
-    halfSplitNoteTh: '50% เจลใสสีมะม่วงสุกส่องแสง / 50% ครีมซาเบล่ข้าวมะลิทึบแสง',
+    endSouvenirEn: '24k Yellow Gold Leaf + Diagonal Carved Grooves',
+    endSouvenirTh: 'ทองคำเปลวแท้ 24K + ร่องแกะสลักแนวทแยง',
+    activeHeadlineEn: '5.0% Brightening Vitamin C · Sun-Ripe Alphonso Mango',
+    activeHeadlineTh: 'วิตามินซี 5.0% เพื่อผิวกระจ่างใส · มะม่วงอัลฟองโซสุกฉ่ำ',
+    halfSplitNoteEn: '50% Translucent Sunlit Mango Jelly / 50% Creamy Jasmine Rice Sablé',
+    halfSplitNoteTh: '50% เจลใสสีมะม่วงสุกส่องแสง / 50% ครีมซาเบล่ข้าวมะลิ',
     editionNumber: 'FD-I',
     batchHarvestId: 'FD#104-GBC',
     name: 'Mangifera Lumina · Alphonso & Jasmine Sablé',
-    formulaBrand: 'Engraved GB·C · Stay-C 50 Vitamin C 5.0%',
+    formulaBrand: 'Engraved GB·C · Vitamin C 5.0%',
     colorThemeLabel: 'Bright Sunlit · Half-Clear Mango',
-    whisperSubtitle: 'Translucent Sunlit Mango Crystal · Opaque Hom Mali Sablé Cream',
+    whisperSubtitle: 'Translucent Sunlit Mango Crystal · Creamy Hom Mali Sablé',
     sableDescription:
-      'Half translucent Alphonso mango enzyme crystal lit from within by 24k yellow gold leaf flakes; half opaque silky jasmine rice sablé biscuit deeply carved with signature diagonal grip grooves and crisp GB·C engraving.',
+      'Half translucent Alphonso mango crystal lit from within by 24k yellow gold leaf flakes; half velvety jasmine rice sablé cream gently carved with signature diagonal grooves and crisp GB·C crest.',
     botanicalLayers: {
       crystalTitle: 'Translucent Alphonso Mangifera Jelly',
-      crystalNote: 'Sun-ripened Alphonso mango pulp & 5.0% Vitamin C ester refine radiance cleanly.',
+      crystalNote: 'Sun-ripened Alphonso mango pulp & 5.0% Vitamin C brighten glow naturally.',
       crystalColorHex: '#F39A27',
-      creamTitle: 'Opaque Jasmine Rice & Oat Sablé',
-      creamNote: 'Whipped Thai jasmine rice milk, shea biscuit butter & squalane shield softness.',
+      creamTitle: 'Velvet Jasmine Rice & Oat Sablé',
+      creamNote: 'Whipped Thai jasmine rice milk, shea butter & squalane cradle skin softness.',
       creamColorHex: '#F8EFE0',
     },
     palettePair: ['#F39A27', '#F8EFE0'],
     luxuryInlay: {
       type: 'gold-leaf',
-      label: '24k Yellow Gold + 3D Grooves',
-      whisperDetail: '24k yellow gold leaf ribbons floating inside amber mango jelly with deep diagonal carvings.',
+      label: '24k Yellow Gold + Carved Grooves',
+      whisperDetail: '24k yellow gold leaf ribbons floating inside amber mango jelly with fine diagonal carvings.',
     },
     signatureFinish: 'translucent',
     edibleGoldLeaf: 'yellow-gold',
     thaiSubtitle: 'แมงกิเฟอรา ลูมินา · มะม่วงอัลฟองโซและซาเบล่ข้าวมะลิ (GB·C 5%)',
     editionNote: 'Bright Duo 01 · 5.0% Vit C',
-    specMetric: '5.0% Vitamin C · 24k Yellow Gold Leaf · Diagonal 3D Grooves',
+    specMetric: '5.0% Vitamin C · 24k Yellow Gold Leaf · Carved Grooves',
     emotionalNeed: 'Dewy morning radiance bottled between translucent mango jelly and warm biscuit cream.',
     scentMood: 'Sun-Ripe Alphonso Mango & Warm Rice Milk',
     scentIntensity: 4,
@@ -104,28 +104,28 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     mapY: 70,
     packagingMarkers: ['split-5050', 'vit-cead'],
     ingredients: [
-      'Stabilized Vitamin C Ester (5.0%)',
-      'Alphonso Mango Enzyme Extract',
+      'Brightening Vitamin C (5.0%)',
+      'Alphonso Mango Fruit Extract',
       'Jasmine Rice Milk Sablé',
       '24k Edible Yellow Gold Leaf',
     ],
     bioActives: {
-      headlineCompound: '5.0% Stabilized Vitamin C (GB·C) + Alphonso Carotenoids',
-      actives: ['Vitamin C 5.0% (GB·C)', 'Alphonso Mango Ester', 'Rice Milk Ceramide 2%', '24k Edible Yellow Gold Leaf'],
-      mineralCore: '24k Gold Leaf + Diagonal 3D Carved Grooves',
-      skinBenefit: 'Visibly brightens uneven tone while rice sablé lipids prevent tightness.',
+      headlineCompound: '5.0% Brightening Vitamin C (GB·C) + Alphonso Mango',
+      actives: ['Vitamin C 5.0% (GB·C)', 'Alphonso Mango Nectar', 'Rice Milk Silk 2%', '24k Edible Yellow Gold Leaf'],
+      mineralCore: '24k Gold Leaf + Diagonal Carved Grooves',
+      skinBenefit: 'Visibly brightens uneven tone while rice cream keeps skin supple and cushioned.',
     },
     priceUsd: 1000,
     slice100gUsd: 600,
     hugeBlockThb: 2500,
     imageUrl: duoAlphonsoMangoImg,
     imageAlt:
-      'Mangifera Lumina half-transparent golden Alphonso mango soap bar paired with opaque ivory sablé engraved GB·C, 24k yellow gold leaf, and deep 3D diagonal grooves',
+      'Mangifera Lumina half-transparent golden Alphonso mango soap bar paired with creamy ivory sable engraved GB·C, 24k yellow gold leaf, and carved diagonal grooves',
     fallbackGradient: 'from-[#F39A27] via-[#F7CE8A] to-[#F8EFE0]',
     senses: {
       sight: 'Clear amber-gold mango glass fused flush to crisp cream sablé carved GB·C.',
       scent: 'Sun-warmed mango orchard brushing against steamed jasmine biscuit.',
-      touch: 'Precision 3D carved grooves glide smoothly while milky rice butter softens skin.',
+      touch: 'Silky carved grooves glide smoothly while milky rice butter softens skin.',
       sound: 'Crisp porcelain chime across hand-carved botanical ridges.',
       taste: 'Chilled Alphonso mango sorbet beside buttery French sablé.',
       sixthSense: 'Radiant, sunlit buoyancy.',
@@ -146,30 +146,30 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     endSouvenir: '24k-rose-gold',
     endSouvenirEn: '24k Rose Gold Leaf + Era Relief Grooves',
     endSouvenirTh: 'ทองโรสโกลด์ 24K + ร่องสลักประจำยุค',
-    activeHeadlineEn: '3.0% Kojic Dipalmitate + 2.0% Vit C · Mara Strawberry',
+    activeHeadlineEn: '3.0% Kojic Glow + 2.0% Vit C · Mara Strawberry',
     activeHeadlineTh: 'โคจิก 3.0% + วิตามินซี 2.0% · สตรอว์เบอร์รี่มารา เดอ บัว',
-    halfSplitNoteEn: '50% Translucent Rose-Ruby Strawberry Jelly / 50% Opaque Sweet Almond Cream',
+    halfSplitNoteEn: '50% Translucent Rose-Ruby Strawberry Jelly / 50% Sweet Almond Cream',
     halfSplitNoteTh: '50% เจลใสสตรอว์เบอร์รี่สีชมพูระเรื่อ / 50% ครีมซาเบล่อัลมอนด์',
     editionNumber: 'FD-II',
     batchHarvestId: 'FD#108-GBK',
     name: 'Fragaria Alba · Mara Strawberry & Rose Milk',
-    formulaBrand: 'Engraved GB·K · 3.0% Kojic + Strawberry Polyphenols',
+    formulaBrand: 'Engraved GB·K · 3.0% Kojic + French Strawberry',
     colorThemeLabel: 'Bright Blossom · Half-Clear Strawberry',
-    whisperSubtitle: 'Translucent Rose Strawberry Crystal · Opaque Almond Milk Sablé',
+    whisperSubtitle: 'Translucent Rose Strawberry Crystal · Almond Milk Sablé',
     sableDescription:
-      'Pressed alpine Mara des Bois strawberry nectar suspended in luminous rose translucency beside whipped sweet-almond sablé cream, finished with hammered 24k rose gold leaf and intricate era relief grooves.',
+      'Pressed alpine Mara des Bois strawberry nectar suspended in luminous rose translucency beside whipped sweet-almond sablé cream, finished with hammered 24k rose gold leaf and delicate relief grooves.',
     botanicalLayers: {
       crystalTitle: 'Translucent Mara Fragaria Crystal',
-      crystalNote: 'Cold-steeped French alpine strawberry juice, hibiscus AHA & 3.0% Kojic complex.',
+      crystalNote: 'Sun-steeped French alpine strawberry juice, hibiscus glow & 3.0% Kojic botanical blend.',
       crystalColorHex: '#EA7A92',
-      creamTitle: 'Opaque Almond Milk Sablé',
-      creamNote: 'Whipped sweet almond butter & silk peptide milk cocoon delicate skin.',
+      creamTitle: 'Velvet Almond Milk Sablé',
+      creamNote: 'Whipped sweet almond butter & silk milk cocoon delicate skin.',
       creamColorHex: '#FCECF0',
     },
     palettePair: ['#EA7A92', '#FCECF0'],
     luxuryInlay: {
       type: 'gold-leaf',
-      label: '24k Rose Gold + Era Grooves',
+      label: '24k Rose Gold + Carved Relief',
       whisperDetail: '24k pink-rose gold leaf ribbons along classical fluted bar edges.',
     },
     signatureFinish: 'translucent',
@@ -185,23 +185,23 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     mapY: 54,
     packagingMarkers: ['split-5050', 'vit-cead', 'collagen-1-2'],
     ingredients: [
-      'Kojic Dipalmitate (3.0% GB·K)',
-      'Mara des Bois Strawberry Ellagic Acid (2.0%)',
+      'Botanical Kojic Blend (3.0% GB·K)',
+      'Mara des Bois Strawberry Nectar (2.0%)',
       'Sweet Almond Silk Butter',
       '24k Edible Rose Gold Leaf',
     ],
     bioActives: {
-      headlineCompound: '3.0% Kojic Dipalmitate (GB·K) + 2.0% Strawberry Vitamin C',
-      actives: ['Kojic 3.0% (GB·K)', 'Vitamin C 2.0%', 'Almond Silk Peptide 2%', '24k Edible Rose Gold Leaf'],
-      mineralCore: '24k Rose Gold Leaf + Fluted 3D Relief',
-      skinBenefit: 'Softly polishes complexion clarity without stripping the lipid mantle.',
+      headlineCompound: '3.0% Kojic Blend (GB·K) + 2.0% Strawberry Vitamin C',
+      actives: ['Kojic 3.0% (GB·K)', 'Vitamin C 2.0%', 'Almond Silk Milk 2%', '24k Edible Rose Gold Leaf'],
+      mineralCore: '24k Rose Gold Leaf + Fluted Carved Relief',
+      skinBenefit: 'Softly polishes complexion clarity without drying delicate skin.',
     },
     priceUsd: 1000,
     slice100gUsd: 600,
     hugeBlockThb: 2500,
     imageUrl: brightPinkPomImg,
     imageAlt:
-      'Fragaria Alba translucent blush strawberry jelly and opaque almond cream bar with engraved GB·K mark, 24k rose gold leaf, and fluted 3D grooves',
+      'Fragaria Alba translucent blush strawberry jelly and almond cream bar with engraved GB·K mark, 24k rose gold leaf, and fluted relief grooves',
     fallbackGradient: 'from-[#EA7A92] via-[#F4B4C2] to-[#FCECF0]',
     senses: {
       sight: 'Sunlit pink strawberry crystal catching rose-gold leaf shimmer beside snowy almond butter.',
@@ -242,13 +242,13 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     colorThemeLabel: 'Dark Amber Brine · Brownish Jelly + Noir Cacao',
     whisperSubtitle: 'Brownish Translucent Dead Sea Seaweed Gel · Opaque 85% Dark Cacao Sablé',
     sableDescription:
-      'Half brownish transparent mineral-amber jelly steeped with 10.0% Dead Sea mud & deep-ocean kelp seaweed; half opaque 85% dark Valrhona cacao sablé—engraved GB·M with 24k yellow gold leaf and fractal 3D grip grooves.',
+      'Half brownish transparent mineral-amber jelly steeped with 10.0% Dead Sea mud & deep-ocean kelp seaweed; half silky 85% dark Valrhona cacao sablé—engraved GB·M with 24k yellow gold leaf and fractal grip grooves.',
     botanicalLayers: {
       crystalTitle: 'Brownish Translucent Dead Sea Mud & Kelp Jelly',
-      crystalNote: '10.0% Dead Sea magnesium brine & marine kelp suspended in smoky bronze gel.',
+      crystalNote: '10.0% Dead Sea mineral essence & marine kelp suspended in smoky bronze gel.',
       crystalColorHex: '#7A5434',
-      creamTitle: 'Opaque 85% Valrhona Dark Choco Sablé',
-      creamNote: 'Unroasted cacao polyphenols & black oat lipids restore silky resilience.',
+      creamTitle: 'Velvet 85% Valrhona Dark Choco Sablé',
+      creamNote: 'Unroasted cacao butter & black oat cream restore silky resilience.',
       creamColorHex: '#2B1B15',
     },
     palettePair: ['#7A5434', '#2B1B15'],
@@ -261,7 +261,7 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     edibleGoldLeaf: 'yellow-gold',
     thaiSubtitle: 'อะบิสซัล มาริส · โคลนเดดซี 10% สาหร่าย และดาร์กช็อกโกแลต (GB·M)',
     editionNote: 'Dark Duo 01 · 10% Dead Sea',
-    specMetric: '10% Dead Sea Mud · 24k Yellow Gold · Fractal 3D Grooves',
+    specMetric: '10% Dead Sea Mud · 24k Yellow Gold · Fractal Grooves',
     emotionalNeed: 'Mineral depth of the Dead Sea balanced by velvet dark chocolate indulgence.',
     scentMood: 'Smoked Sea Salt Kelp & 85% Dark Cacao Ganache',
     scentIntensity: 5,
@@ -270,16 +270,16 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     mapY: 28,
     packagingMarkers: ['split-5050', 'coffee-mg', 'ginseng-root'],
     ingredients: [
-      'Dead Sea Mineral Silt & Brine (10.0% GB·M)',
+      'Dead Sea Mineral Mud (10.0% GB·M)',
       'Atlantic Laminaria Kelp Seaweed (3.0%)',
       '85% Valrhona Cacao Butter Sablé',
       '24k Edible Yellow Gold Leaf',
     ],
     bioActives: {
-      headlineCompound: '10.0% Dead Sea Mg Brine (GB·M) + 3.0% Kelp Bio-Iodine',
-      actives: ['Dead Sea Silt 10% (GB·M)', 'Laminaria Kelp 3.0%', 'Cacao Polyphenols', '24k Edible Yellow Gold Leaf'],
-      mineralCore: '24k Yellow Gold Leaf + Fractal 3D Channels',
-      skinBenefit: 'Draws congestion cleanly with Dead Sea brine while cacao lipids cocoon skin in velvet.',
+      headlineCompound: '10.0% Dead Sea Minerals (GB·M) + 3.0% Marine Kelp',
+      actives: ['Dead Sea Mud 10% (GB·M)', 'Laminaria Kelp 3.0%', '85% Dark Cacao', '24k Edible Yellow Gold Leaf'],
+      mineralCore: '24k Yellow Gold Leaf + Fractal Carved Channels',
+      skinBenefit: 'Refreshes congested skin gently while rich cacao butter leaves skin satin-soft.',
     },
     priceUsd: 1000,
     slice100gUsd: 600,
@@ -310,26 +310,26 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     gentleBubbleSeal: 'GentleBubble',
     pairedBombId: 'bb-duo-nocturne-fragaria',
     endSouvenir: '24k-rose-gold',
-    endSouvenirEn: '24k Rose Gold Leaf + Diagonal 3D Grooves',
-    endSouvenirTh: 'ทองโรสโกลด์ 24K + ร่องสลักเฉียง 3 มิติ',
+    endSouvenirEn: '24k Rose Gold Leaf + Diagonal Carved Grooves',
+    endSouvenirTh: 'ทองโรสโกลด์ 24K + ร่องแกะสลักแนวทแยง',
     activeHeadlineEn: '2.0% Salicylic Acid (BHA) · Dark Ruby Strawberry + Noir Cacao',
-    activeHeadlineTh: 'กรดซาลิไซลิก 2.0% · สตรอว์เบอร์รี่ทับทิมดำและซาเบล่โกโก้',
-    halfSplitNoteEn: '50% Dark Garnet Strawberry Jelly / 50% Opaque Obsidian Cacao Cream',
-    halfSplitNoteTh: '50% เจลสตรอว์เบอร์รี่สีโกเมนเข้ม / 50% ครีมโกโก้ออบซิเดียนทึบแสง',
+    activeHeadlineTh: 'ซาลิไซลิก 2.0% BHA · สตรอว์เบอร์รี่ทับทิมดำและซาเบล่โกโก้',
+    halfSplitNoteEn: '50% Dark Garnet Strawberry Jelly / 50% Creamy Obsidian Cacao',
+    halfSplitNoteTh: '50% เจลสตรอว์เบอร์รี่สีโกเมนเข้ม / 50% ครีมโกโก้ออบซิเดียน',
     editionNumber: 'FD-IV',
     batchHarvestId: 'FD#206-GBS',
     name: 'Nocturne Fragaria · Garnet Berry & Obsidian Sablé',
     formulaBrand: 'Engraved GB·S · 2.0% Salicylic Acid (BHA)',
     colorThemeLabel: 'Dark Nocturne · Garnet Berry + Noir',
-    whisperSubtitle: 'Translucent Garnet Strawberry Jelly · Opaque Obsidian Cacao Sablé',
+    whisperSubtitle: 'Translucent Garnet Strawberry Jelly · Creamy Obsidian Cacao Sablé',
     sableDescription:
-      'Deep wine-garnet translucent strawberry crystal fortified with clarifying 2.0% Salicylic Acid (stamped GB·S) fused beside obsidian dark-cacao cream, veiled in 24k rose gold leaf and etched with deep diagonal scrubbing grooves.',
+      'Deep wine-garnet translucent strawberry crystal fortified with clarifying 2.0% Salicylic Acid (stamped GB·S) fused beside obsidian dark-cacao cream, veiled in 24k rose gold leaf and delicate diagonal grooves.',
     botanicalLayers: {
       crystalTitle: 'Garnet-Ruby Strawberry BHA Jelly',
-      crystalNote: '2.0% Salicylic Acid & dark anthocyanin berry crystal clarify pores cleanly.',
+      crystalNote: '2.0% Salicylic Acid & dark berry nectar clarify pores softly.',
       crystalColorHex: '#7E1728',
       creamTitle: 'Obsidian Dark Cacao Sablé',
-      creamNote: 'Binchotan bamboo mist, black sesame lipid & shea butter calm nighttime renewal.',
+      creamNote: 'Bamboo silk mist, black sesame cream & shea butter calm nighttime renewal.',
       creamColorHex: '#1E181A',
     },
     palettePair: ['#7E1728', '#1E181A'],
@@ -342,7 +342,7 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     edibleGoldLeaf: 'rose-gold',
     thaiSubtitle: 'น็อกเทิร์น ฟราการ์เรีย · สตรอว์เบอร์รี่สีโกเมนและซาลิไซลิก 2% (GB·S)',
     editionNote: 'Dark Duo 02 · 2.0% BHA',
-    specMetric: '2.0% Salicylic BHA · 24k Rose Gold + Diagonal 3D Grooves',
+    specMetric: '2.0% Salicylic BHA · 24k Rose Gold + Carved Grooves',
     emotionalNeed: 'Targeted twilight pore clarity cloaked inside opulent dark-berry velvet.',
     scentMood: 'Dark Garnet Strawberry & Smoked Cacao Bean',
     scentIntensity: 5,
@@ -352,22 +352,22 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     packagingMarkers: ['split-5050', 'coffee-mg', 'collagen-1-2'],
     ingredients: [
       'Salicylic Acid BHA (2.0% GB·S)',
-      'Dark Macerated Strawberry Anthocyanins',
-      'Obsidian Cacao & Binchotan Sablé',
+      'Dark Macerated Strawberry Nectar',
+      'Obsidian Cacao & Shea Sablé',
       '24k Edible Rose Gold Leaf',
     ],
     bioActives: {
-      headlineCompound: '2.0% Salicylic Acid BHA (GB·S) + Strawberry Anthocyanins',
-      actives: ['Salicylic Acid 2.0% (GB·S)', 'Garnet Berry AHA 1.5%', 'Binchotan Lipid', '24k Edible Rose Gold Leaf'],
-      mineralCore: '24k Rose Gold Leaf + Diagonal 3D Scrub Grooves',
-      skinBenefit: 'Decongests pores gently overnight while keeping barrier bounce plush.',
+      headlineCompound: '2.0% Salicylic Acid BHA (GB·S) + Dark Strawberry Nectar',
+      actives: ['Salicylic Acid 2.0% (GB·S)', 'Garnet Berry Glow 1.5%', 'Black Sesame Silk', '24k Edible Rose Gold Leaf'],
+      mineralCore: '24k Rose Gold Leaf + Diagonal Carved Grooves',
+      skinBenefit: 'Keeps skin smooth and balanced overnight while holding plush softness.',
     },
     priceUsd: 1000,
     slice100gUsd: 600,
     hugeBlockThb: 2500,
     imageUrl: duoGarnetStrawberryDarkImg,
     imageAlt:
-      'Nocturne Fragaria dark garnet half-transparent strawberry and obsidian cacao soap bar engraved GB·S with 24k rose gold leaf and diagonal 3D grooves',
+      'Nocturne Fragaria dark garnet half-transparent strawberry and obsidian cacao soap bar engraved GB·S with 24k rose gold leaf and carved diagonal grooves',
     fallbackGradient: 'from-[#7E1728] via-[#4C1821] to-[#1E181A]',
     senses: {
       sight: 'Deep blood-garnet strawberry crystal flashing pink gold beside matte obsidian cacao.',
@@ -453,7 +453,7 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     hugeBlockThb: 2500,
     imageUrl: duoHolidayMangoStrawberryImg,
     imageAlt:
-      'Solstice Reserve holiday duo soap combining translucent mango-strawberry amber jelly and champagne sablé engraved GB·CS with 24k gold leaf and sculptural 3D grooves',
+      'Solstice Reserve holiday duo soap combining translucent mango-strawberry amber jelly and champagne sablé engraved GB·CS with 24k gold leaf and sculptural carved grooves',
     fallbackGradient: 'from-[#D8483E] via-[#EA985A] to-[#EFE1CC]',
     senses: {
       sight: 'Sunset amber-mango dissolving seamlessly into ruby-strawberry glass beside champagne cream.',
@@ -478,7 +478,7 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     gentleBubbleSeal: 'GentleBubble',
     pairedBombId: 'bb-duo-equinox-sargassum',
     endSouvenir: '24k-yellow-gold',
-    endSouvenirEn: '24k Rose Gold Leaf + Fractal 3D Grooves',
+    endSouvenirEn: '24k Rose Gold Leaf + Fractal Carved Grooves',
     endSouvenirTh: 'ทองโรสโกลด์ 24K + ร่องสลักฟรักทัล',
     activeHeadlineEn: '8.0% Dead Sea Kelp + 1.5% BHA · Mandarin & Dark Choco',
     activeHeadlineTh: 'โคลนเดดซี 8.0% สาหร่ายและซาลิไซลิก 1.5% · ส้มโกโก้เข้ม',
@@ -486,25 +486,25 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
     halfSplitNoteTh: '50% เจลใสสาหร่ายและโคลนทะเลสีน้ำตาล / 50% ครีมโกโก้เข้มและส้มมงคล',
     editionNumber: 'FD-VI',
     batchHarvestId: 'FD#309-GBMS',
-    name: 'Equinox Sargassum · Brine Mud, Mandarin & Cacao',
+    name: 'Equinox Sargassum · Mineral Mud, Mandarin & Cacao',
     formulaBrand: 'Engraved GB·MS · 8% Dead Sea + 1.5% BHA + Dark Choco',
     colorThemeLabel: 'Events Amber-Noir · Mud Kelp + Mandarin Choco',
-    whisperSubtitle: 'Brownish Translucent Kelp Brine Gel · Opaque Spiced Dark Cacao Cream',
+    whisperSubtitle: 'Amber Translucent Kelp Mineral Gel · Velvety Spiced Dark Cacao Cream',
     sableDescription:
-      'Festive coastal alchemy: brownish transparent 8.0% Dead Sea mud & Sargassum seaweed jelly stamped GB·MS with 1.5% BHA meets spiced dark chocolate sablé and candied mandarin zest with 24k rose gold leaf and deep fractal grooves.',
+      'Festive coastal alchemy: sunlit amber transparent 8.0% Dead Sea mud & Sargassum seaweed jelly stamped GB·MS with 1.5% BHA meets spiced dark chocolate sablé and candied mandarin zest with 24k rose gold leaf and carved fractal grooves.',
     botanicalLayers: {
-      crystalTitle: 'Brownish Amber Sargassum & Mud Jelly',
-      crystalNote: '8.0% Dead Sea trace brine, marine seaweed & 1.5% BHA glow in translucent amber.',
+      crystalTitle: 'Warm Amber Sargassum & Mud Jelly',
+      crystalNote: '8.0% Dead Sea trace minerals, marine seaweed & 1.5% BHA glow in translucent amber.',
       crystalColorHex: '#8E4924',
-      creamTitle: 'Opaque Spiced Dark Cacao & Mandarin',
-      creamNote: 'Rich 80% dark chocolate ganache whipped lightly with candied mandarin peel.',
+      creamTitle: 'Velvety Spiced Dark Cacao & Mandarin',
+      creamNote: 'Rich dark chocolate ganache whipped lightly with candied mandarin peel.',
       creamColorHex: '#3A231B',
     },
     palettePair: ['#8E4924', '#3A231B'],
     luxuryInlay: {
       type: 'gold-leaf',
       label: '24k Rose Gold + Fractal Grooves',
-      whisperDetail: 'Fluttering 24k rose-gold leaf inside brown brine jelly with ribbed 3D water grooves.',
+      whisperDetail: 'Fluttering 24k rose-gold leaf inside amber mineral jelly with carved water grooves.',
     },
     signatureFinish: 'translucent',
     edibleGoldLeaf: 'rose-gold',
@@ -525,9 +525,9 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
       '24k Edible Rose Gold Leaf',
     ],
     bioActives: {
-      headlineCompound: '8.0% Dead Sea Brine + 1.5% BHA (GB·MS) + Mandarin Vitamin C',
+      headlineCompound: '8.0% Dead Sea Minerals + 1.5% BHA (GB·MS) + Mandarin Vitamin C',
       actives: ['Dead Sea Mud 8.0%', 'Salicylic BHA 1.5%', 'Sargassum Kelp 2.5%', '24k Edible Rose Gold Leaf'],
-      mineralCore: '24k Rose Gold Leaf + Futuristic Fractal 3D Grooves',
+      mineralCore: '24k Rose Gold Leaf + Hand-Carved Fractal Grooves',
       skinBenefit: 'Balances winter congestion and leaves skin glowing and chocolate-soft.',
     },
     priceUsd: 1000,
@@ -549,7 +549,7 @@ export const LUXURY_FRUIT_DUOS_LINE: FruitDuoCreation[] = [
 ];
 
 // ============================================================================
-// REAL-LIFE ACTIVE CONCENTRATION % & SIDE EMBLEM BADGES (Active %, 24k Gold Leaf, 3D Grooves / Salt Crystals)
+// ACTIVE CONCENTRATION % & SIDE EMBLEM BADGES (Active %, 24k Gold Leaf, Carved Grooves / Salt Crystals)
 // ============================================================================
 
 export function getSoapActivePercentText(soap: SoapCreation, lang: 'en' | 'th' = 'en'): string {
@@ -571,7 +571,7 @@ export function getSoapActivePercentText(soap: SoapCreation, lang: 'en' | 'th' =
   }
   if (lower.includes('vitamin c') || lower.includes('vit c') || soap.packagingMarkers.includes('vit-cead')) {
     const p = pctMatch?.[0] ?? '5.0%';
-    return lang === 'th' ? `วิตามินซีเสถียร ${p}` : `${p} Stabilized Vit C`;
+    return lang === 'th' ? `วิตามินซี ${p}` : `${p} Vitamin C`;
   }
   if (lower.includes('hyaluronic')) {
     const p = pctMatch?.[0] ?? '2.5%';
@@ -582,15 +582,15 @@ export function getSoapActivePercentText(soap: SoapCreation, lang: 'en' | 'th' =
     return lang === 'th' ? `สควาเลน ${p} + B3` : `${p} Squalane + B3`;
   }
   if (lower.includes('resveratrol') || lower.includes('wine') || lower.includes('pomegranate')) {
-    return lang === 'th' ? 'โพลีฟีนอลไวน์ 3.0%' : '3.0% Wine Resveratrol';
+    return lang === 'th' ? 'สารสกัดไวน์และผลไม้ 3.0%' : '3.0% Grape & Fruit Glow';
   }
   if (lower.includes('cacao') || lower.includes('espresso') || lower.includes('coffee')) {
-    return lang === 'th' ? 'คาเฟอีน & โกโก้ 4.0%' : '4.0% Cacao Caffeine';
+    return lang === 'th' ? 'เอสเปรสโซ่ & โกโก้ 4.0%' : '4.0% Cacao & Espresso';
   }
   if (lower.includes('matcha') || lower.includes('spirulina')) {
-    return lang === 'th' ? 'อีจีซีจีชาเขียว 3.0%' : '3.0% Matcha EGCG';
+    return lang === 'th' ? 'มัทฉะชาเขียว 3.0%' : '3.0% Green Tea Matcha';
   }
-  return lang === 'th' ? 'ไบโอแอคทีฟเข้มข้น 4.0%' : '4.0% Botanical Actives';
+  return lang === 'th' ? 'สารบำรุงธรรมชาติ 4.0%' : '4.0% Botanical Actives';
 }
 
 export function getBombActivePercentText(bomb: BathBombCreation, lang: 'en' | 'th' = 'en'): string {
@@ -728,9 +728,9 @@ export function getSoapSideBadges(soap: SoapCreation): SoapSideBadgeSpec[] {
     },
     {
       position: 'right',
-      code: '3D',
-      shortLabel: '3D GROOVES',
-      shortLabelTh: 'ร่องสลัก 3D',
+      code: '✦',
+      shortLabel: 'CARVED GROOVES',
+      shortLabelTh: 'ร่องแกะสลัก',
       kind: 'souvenir',
       accentHex: soap.botanicalLayers.crystalColorHex || '#B5823B',
     },
@@ -811,9 +811,9 @@ export function getVaultPairSideBadges(pair: VaultPairedFormulation): SoapSideBa
     },
     {
       position: 'right',
-      code: '3D',
-      shortLabel: '3D GROOVES',
-      shortLabelTh: 'ร่องสลัก 3D',
+      code: '✦',
+      shortLabel: 'CARVED GROOVES',
+      shortLabelTh: 'ร่องแกะสลัก',
       kind: 'souvenir',
       accentHex: '#B5823B',
     },

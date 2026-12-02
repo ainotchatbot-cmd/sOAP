@@ -14,94 +14,143 @@ interface BubbleSpec {
   iridescentTint: string;
 }
 
+// Big, medium, and statement soap bubbles floating upward in multiple sizes
 const FLOATING_BUBBLES: BubbleSpec[] = [
   {
     id: 1,
-    leftPct: 5,
-    sizePx: 118,
-    durationSec: 52,
-    delaySec: -10,
-    swayPx: 18,
-    opacity: 0.3,
-    hueTint: 'rgba(255, 248, 236, 0.16)',
-    rimTint: 'rgba(232, 206, 174, 0.44)',
-    iridescentTint: 'rgba(246, 210, 224, 0.22)',
+    leftPct: 3,
+    sizePx: 148,
+    durationSec: 44,
+    delaySec: -8,
+    swayPx: 20,
+    opacity: 0.38,
+    hueTint: 'rgba(255, 248, 236, 0.18)',
+    rimTint: 'rgba(232, 206, 174, 0.5)',
+    iridescentTint: 'rgba(246, 210, 224, 0.26)',
   },
   {
     id: 2,
-    leftPct: 19,
-    sizePx: 164,
-    durationSec: 68,
-    delaySec: -28,
-    swayPx: -22,
-    opacity: 0.27,
-    hueTint: 'rgba(248, 234, 240, 0.14)',
-    rimTint: 'rgba(228, 198, 212, 0.42)',
-    iridescentTint: 'rgba(196, 228, 246, 0.24)',
+    leftPct: 14,
+    sizePx: 268,
+    durationSec: 64,
+    delaySec: -22,
+    swayPx: -26,
+    opacity: 0.32,
+    hueTint: 'rgba(248, 234, 240, 0.15)',
+    rimTint: 'rgba(228, 198, 212, 0.48)',
+    iridescentTint: 'rgba(196, 228, 246, 0.28)',
   },
   {
     id: 3,
-    leftPct: 37,
-    sizePx: 136,
-    durationSec: 58,
-    delaySec: -44,
+    leftPct: 28,
+    sizePx: 96,
+    durationSec: 36,
+    delaySec: -14,
     swayPx: 16,
-    opacity: 0.29,
-    hueTint: 'rgba(234, 246, 255, 0.15)',
-    rimTint: 'rgba(196, 222, 238, 0.44)',
-    iridescentTint: 'rgba(248, 222, 198, 0.22)',
+    opacity: 0.42,
+    hueTint: 'rgba(234, 246, 255, 0.18)',
+    rimTint: 'rgba(196, 222, 238, 0.5)',
+    iridescentTint: 'rgba(248, 222, 198, 0.26)',
   },
   {
     id: 4,
-    leftPct: 54,
-    sizePx: 188,
-    durationSec: 74,
-    delaySec: -19,
-    swayPx: -24,
-    opacity: 0.25,
-    hueTint: 'rgba(254, 244, 230, 0.14)',
-    rimTint: 'rgba(226, 204, 168, 0.4)',
-    iridescentTint: 'rgba(228, 210, 248, 0.24)',
+    leftPct: 40,
+    sizePx: 214,
+    durationSec: 56,
+    delaySec: -38,
+    swayPx: 24,
+    opacity: 0.35,
+    hueTint: 'rgba(254, 244, 230, 0.16)',
+    rimTint: 'rgba(226, 204, 168, 0.46)',
+    iridescentTint: 'rgba(228, 210, 248, 0.28)',
   },
   {
     id: 5,
-    leftPct: 70,
-    sizePx: 148,
-    durationSec: 62,
-    delaySec: -51,
-    swayPx: 20,
-    opacity: 0.28,
-    hueTint: 'rgba(246, 236, 248, 0.15)',
-    rimTint: 'rgba(216, 198, 232, 0.42)',
-    iridescentTint: 'rgba(210, 242, 236, 0.22)',
+    leftPct: 55,
+    sizePx: 304,
+    durationSec: 72,
+    delaySec: -19,
+    swayPx: -28,
+    opacity: 0.3,
+    hueTint: 'rgba(246, 236, 248, 0.16)',
+    rimTint: 'rgba(216, 198, 232, 0.48)',
+    iridescentTint: 'rgba(210, 242, 236, 0.26)',
   },
   {
     id: 6,
-    leftPct: 84,
-    sizePx: 174,
-    durationSec: 70,
-    delaySec: -34,
-    swayPx: -18,
-    opacity: 0.26,
-    hueTint: 'rgba(255, 246, 232, 0.14)',
-    rimTint: 'rgba(230, 206, 168, 0.42)',
-    iridescentTint: 'rgba(246, 212, 228, 0.22)',
+    leftPct: 68,
+    sizePx: 176,
+    durationSec: 50,
+    delaySec: -31,
+    swayPx: 22,
+    opacity: 0.37,
+    hueTint: 'rgba(255, 246, 232, 0.16)',
+    rimTint: 'rgba(230, 206, 168, 0.48)',
+    iridescentTint: 'rgba(246, 212, 228, 0.26)',
   },
   {
     id: 7,
-    leftPct: 91,
-    sizePx: 112,
-    durationSec: 49,
-    delaySec: -7,
-    swayPx: -14,
-    opacity: 0.31,
-    hueTint: 'rgba(236, 246, 250, 0.16)',
-    rimTint: 'rgba(198, 224, 236, 0.45)',
-    iridescentTint: 'rgba(244, 228, 200, 0.22)',
+    leftPct: 79,
+    sizePx: 118,
+    durationSec: 40,
+    delaySec: -5,
+    swayPx: -18,
+    opacity: 0.4,
+    hueTint: 'rgba(236, 246, 250, 0.18)',
+    rimTint: 'rgba(198, 224, 236, 0.5)',
+    iridescentTint: 'rgba(244, 228, 200, 0.26)',
+  },
+  {
+    id: 8,
+    leftPct: 86,
+    sizePx: 242,
+    durationSec: 62,
+    delaySec: -46,
+    swayPx: -22,
+    opacity: 0.33,
+    hueTint: 'rgba(252, 240, 244, 0.16)',
+    rimTint: 'rgba(234, 196, 212, 0.48)',
+    iridescentTint: 'rgba(202, 234, 248, 0.26)',
+  },
+  {
+    id: 9,
+    leftPct: 22,
+    sizePx: 132,
+    durationSec: 46,
+    delaySec: -39,
+    swayPx: 19,
+    opacity: 0.39,
+    hueTint: 'rgba(250, 245, 236, 0.17)',
+    rimTint: 'rgba(222, 198, 170, 0.48)',
+    iridescentTint: 'rgba(220, 240, 248, 0.26)',
+  },
+  {
+    id: 10,
+    leftPct: 48,
+    sizePx: 108,
+    durationSec: 38,
+    delaySec: -25,
+    swayPx: -15,
+    opacity: 0.41,
+    hueTint: 'rgba(245, 238, 252, 0.18)',
+    rimTint: 'rgba(214, 194, 230, 0.5)',
+    iridescentTint: 'rgba(248, 216, 200, 0.26)',
+  },
+  {
+    id: 11,
+    leftPct: 62,
+    sizePx: 290,
+    durationSec: 69,
+    delaySec: -54,
+    swayPx: 26,
+    opacity: 0.3,
+    hueTint: 'rgba(240, 248, 252, 0.15)',
+    rimTint: 'rgba(196, 224, 236, 0.46)',
+    iridescentTint: 'rgba(244, 214, 232, 0.26)',
   },
 ];
 
-const POP_SPARK_ANGLES = [0, 60, 120, 180, 240, 300];
+const POP_SPARK_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
 export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
   const [poppedIds, setPoppedIds] = useState<Record<number, boolean>>({});
@@ -114,11 +163,11 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
 
   useEffect(() => {
     const handleBackgroundPointerDown = (e: PointerEvent) => {
-      const target = e.target as HTMLElement | null;
+      const target = e.target;
       if (
-        target &&
+        target instanceof Element &&
         target.closest(
-          'button, a, input, select, textarea, label, [role="button"], [role="tab"], [role="radio"], [role="dialog"], img, .luxury-3d-card',
+          'button, a, input, select, textarea, label, [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="dialog"], img, .luxury-3d-card',
         )
       ) {
         return;
@@ -138,14 +187,14 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
         const cy = rect.top + rect.height / 2;
         const radius = rect.width / 2;
 
-        if (Math.hypot(clickX - cx, clickY - cy) <= radius + 10) {
+        if (Math.hypot(clickX - cx, clickY - cy) <= radius + 14) {
           harpEngine.playBubblePop(bubble.sizePx);
           setPoppedIds((prev) => ({ ...prev, [bubble.id]: true }));
 
           const timer = window.setTimeout(() => {
             setPoppedIds((prev) => ({ ...prev, [bubble.id]: false }));
             setGenerations((prev) => ({ ...prev, [bubble.id]: (prev[bubble.id] ?? 0) + 1 }));
-          }, 900);
+          }, 850);
           timersRef.current.push(timer);
           break;
         }
@@ -162,12 +211,13 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
   return (
     <div
       aria-hidden="true"
+      data-testid="floating-bubbles-layer"
       className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none"
     >
       {FLOATING_BUBBLES.map((bubble) => {
         const isPopped = Boolean(poppedIds[bubble.id]);
         const gen = generations[bubble.id] ?? 0;
-        const shiftedLeft = ((bubble.leftPct + gen * 15) % 86) + 2;
+        const shiftedLeft = ((bubble.leftPct + gen * 13) % 84) + 1;
 
         const customVars = {
           left: `${shiftedLeft}%`,
@@ -185,6 +235,7 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
             ref={(el) => {
               bubbleRefs.current[bubble.id] = el;
             }}
+            data-bubble-size={bubble.sizePx}
             className="floating-soap-bubble pointer-events-none absolute top-0 rounded-full"
             style={customVars}
           >
@@ -194,16 +245,14 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
                   className="bubble-pop-ring absolute inset-0 rounded-full border-2 pointer-events-none"
                   style={{
                     borderColor: bubble.rimTint,
-                    boxShadow: `0 0 28px ${bubble.rimTint}`,
+                    boxShadow: `0 0 32px ${bubble.rimTint}`,
                   }}
                 />
-                <span
-                  className="bubble-pop-ring absolute inset-3 rounded-full border border-white/70 pointer-events-none"
-                />
+                <span className="bubble-pop-ring absolute inset-4 rounded-full border border-white/75 pointer-events-none" />
                 {POP_SPARK_ANGLES.map((deg) => (
                   <span
                     key={deg}
-                    className="bubble-pop-mist absolute left-1/2 top-1/2 w-2 h-2 -ml-1 -mt-1 rounded-full bg-white/85"
+                    className="bubble-pop-mist absolute left-1/2 top-1/2 w-2.5 h-2.5 -ml-1.5 -mt-1.5 rounded-full bg-white/90"
                     style={{ ['--mist-angle' as string]: `${deg}deg` } as React.CSSProperties}
                   />
                 ))}
@@ -212,12 +261,12 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
               <span
                 className="relative block w-full h-full rounded-full"
                 style={{
-                  background: `radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.72) 0%, ${bubble.hueTint} 34%, ${bubble.iridescentTint} 62%, rgba(255, 255, 255, 0.04) 76%, ${bubble.rimTint} 95%, rgba(255, 255, 255, 0.84) 100%)`,
-                  boxShadow: `inset 0 0 26px rgba(255, 255, 255, 0.58), inset -8px -10px 26px ${bubble.rimTint}, 0 12px 34px rgba(170, 200, 225, 0.14)`,
+                  background: `radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.78) 0%, ${bubble.hueTint} 32%, ${bubble.iridescentTint} 62%, rgba(255, 255, 255, 0.05) 76%, ${bubble.rimTint} 95%, rgba(255, 255, 255, 0.88) 100%)`,
+                  boxShadow: `inset 0 0 28px rgba(255, 255, 255, 0.62), inset -10px -12px 28px ${bubble.rimTint}, 0 14px 36px rgba(170, 200, 225, 0.16)`,
                 }}
               >
                 <span
-                  className="absolute rounded-full bg-white/90"
+                  className="absolute rounded-full bg-white/92"
                   style={{
                     top: '14%',
                     left: '17%',

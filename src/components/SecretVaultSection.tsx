@@ -724,9 +724,9 @@ export const SecretVaultSection: React.FC<SecretVaultSectionProps> = memo(({
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] py-12 lg:py-16"
     >
       <div className="atelier-container space-y-10 sm:space-y-12">
-        {/* PART 1: Clean Unboxed Era Header + Hairline Bright · Dark · Events Filters */}
+        {/* PART 1: Boxed Era Header + Hairline Bright · Dark · Events Filters */}
         <div className="space-y-6">
-          <div className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-6 shadow-sm space-y-4">
             <div className="space-y-1.5 max-w-2xl">
               <p
                 className="text-[11px] font-semibold tracking-[0.16em] uppercase"
@@ -750,7 +750,7 @@ export const SecretVaultSection: React.FC<SecretVaultSectionProps> = memo(({
               </p>
             </div>
 
-            <div className="py-2.5 border-y border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
                 {(
                   [
@@ -847,7 +847,7 @@ export const SecretVaultSection: React.FC<SecretVaultSectionProps> = memo(({
                   ] as const
                 ).map((col) => (
                   <div key={col.key} className="space-y-4">
-                    <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                       <h3 className="font-serif text-xl font-medium text-[var(--ink)]">
                         {col.title}
                       </h3>
@@ -912,7 +912,7 @@ export const SecretVaultSection: React.FC<SecretVaultSectionProps> = memo(({
 
         {/* PART 2: 1 Bespoke Marble Coffret Dedicated to Active Art Era (1 Dark + 1 Bright + 1 Occasions) */}
         <div id="vault-marble-boxes" className="pt-6 border-t border-[var(--border)] space-y-6">
-          <div className="space-y-1.5 max-w-4xl mx-auto text-center">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-6 shadow-sm space-y-1.5 max-w-4xl mx-auto text-center">
             <p
               className="text-[11px] font-bold tracking-[0.18em] uppercase"
               style={{ color: accentHex }}

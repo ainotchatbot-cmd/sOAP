@@ -107,14 +107,14 @@ export const ART_ERAS: ArtEraMeta[] = [
     artSchoolTh: 'สถาปัตยกรรมกรีก-โรมันและงานโมเสกศิลาโบราณ',
     heroLine1En: 'Candlelit Stone & Cloister Mist.',
     heroLine1Th: 'ศิลายามเทียนไขและหมอกอาราม',
-    heroLine2En: 'Gilded in 24k Gold Leaf & 3D Grooves.',
-    heroLine2Th: 'ประดับทองคำเปลว 24K และร่องแกะสลัก 3 มิติ',
+    heroLine2En: 'Gilded in 24k Gold Leaf & Signature Grooves.',
+    heroLine2Th: 'ประดับทองคำเปลว 24K และร่องแกะสลักประณีต',
     heroSummaryEn:
       'Rain-washed slate, plum velvet, roasted oat milk, and moss mist carved in Gothic arches—splitting half-clear on bar soaps with 24K gold leaf and studded in transparent mineral bath salt crystals on bath spheres.',
     heroSummaryTh:
       'กลิ่นอายฝนโปรยบนศิลา พลัมกำมะหยี่ น้ำนมข้าวโอ๊ตอบ และมอสส์อาราม สบู่ก้อนผสานครึ่งใสทองคำเปลว 24K จับคู่บาธบอมบ์ผลึกเกลือแร่ใสแกะร่อง',
     carvingDescEn: 'Gothic Quatrefoil Grooves · 24K Gold Leaf & Salt Crystals',
-    carvingDescTh: 'ร่องโค้งกอธิค 3 มิติ · ทองคำเปลว 24K และผลึกเกลือแร่ใส',
+    carvingDescTh: 'ร่องโค้งกอธิคประณีต · ทองคำเปลว 24K และผลึกเกลือแร่ใส',
     paletteNoteEn: 'Smoky Slate · Damask Plum · Abbey Sage · Terracotta Clay',
     paletteNoteTh: 'เทาศิลา · พลัมเข้ม · เขียวอาราม · ดินเผาอุ่น',
     coffretId: 'vault-marble-obsidian',
@@ -126,11 +126,11 @@ export const ART_ERAS: ArtEraMeta[] = [
     labelEn: 'Renaissance',
     labelTh: 'เรอเนซองส์',
     periodTagEn: 'Chapter II · Florentine Fresco & Sunlit Marble',
-    periodTagTh: 'บทที่ II · ปูนเปียกฟลอเรนซ์และหินอ่อนต้องแสง',
+    periodTagTh: 'บทที่ II · ศิลปะฟลอเรนซ์และหินอ่อนต้องแสง',
     artSchoolEn: 'Italian Renaissance Masters (da Vinci, Michelangelo, Botticelli)',
     artSchoolTh: 'จิตวิญญาณเรอเนซองส์อิตาลี (ดาวินชี · มีเกลันเจโล · บอตติเชลลี)',
     heroLine1En: 'Sunlit Fresco & Saffron Silk.',
-    heroLine1Th: 'ปูนเปียกต้องตะวันและแพรไหมหญ้าฝรั่น',
+    heroLine1Th: 'ทองอร่ามฟลอเรนซ์และแพรไหมหญ้าฝรั่น',
     heroLine2En: 'Sculpted Gold Light Sealed Inside.',
     heroLine2Th: 'เปล่งประกายทองคำ 24K และร่องแกะสลักคลาสสิก',
     heroSummaryEn:
@@ -1235,13 +1235,13 @@ export const VAULT_PAIRED_FORMULATIONS: VaultPairedFormulation[] = RAW_VAULT_SEE
     grooveKind === 'futuristic-fractal'
       ? `${seed.eraGrooveEn} · Futuristic Roundish Fractal Grooves`
       : grooveKind === 'diagonal'
-        ? `${seed.eraGrooveEn} · 3D Diagonal Botanical Channels`
+        ? `${seed.eraGrooveEn} · Diagonal Botanical Channels`
         : seed.eraGrooveEn;
   const eraGrooveTh =
     grooveKind === 'futuristic-fractal'
       ? `${seed.eraGrooveTh} · ร่องวงโค้งฟรักทัลล้ำสมัย`
       : grooveKind === 'diagonal'
-        ? `${seed.eraGrooveTh} · ร่องขัดผิว 3 มิติแนวทแยง`
+        ? `${seed.eraGrooveTh} · ร่องพฤกษศาสตร์แนวทแยง`
         : seed.eraGrooveTh;
 
   return {
@@ -1252,7 +1252,7 @@ export const VAULT_PAIRED_FORMULATIONS: VaultPairedFormulation[] = RAW_VAULT_SEE
     grooveLabelEn: grooveMeta.en,
     grooveLabelTh: grooveMeta.th,
     halfSplitEn: 'Bar: 50/50 Half-Transparent Botanical Crystal · Bath Bomb: Transparent Mineral Salt Crystals + 24K Gold Leaf',
-    halfSplitTh: 'สบู่ก้อน: ครึ่งใสครึ่งครีม 50/50 · บาธบอมบ์: ผลึกเกลือแร่ใส + ทองคำเปลว 24K + ร่อง 3D',
+    halfSplitTh: 'สบู่ก้อน: ครึ่งใสครึ่งครีม 50/50 · บาธบอมบ์: ผลึกเกลือแร่ใส + ทองคำเปลว 24K',
     gentleBubbleSeal: 'GentleBubble',
     eraGrooveEn,
     eraGrooveTh,

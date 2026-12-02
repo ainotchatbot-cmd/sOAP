@@ -368,7 +368,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
       <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-7">
-        <div className="border-b border-[var(--border)] pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1">
             <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
               {t.bathCollectionEyebrow}
@@ -416,7 +416,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
         {viewFilter === 'parallel' ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 2xl:gap-8 items-start">
             <div id="type-bright" className="space-y-4">
-              <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl font-medium text-[var(--ink)]">
                   {t.brightColTitle}
                 </h3>
@@ -426,7 +426,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
             </div>
 
             <div id="type-dark" className="space-y-4">
-              <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl font-medium text-[var(--ink)]">
                   {t.darkColTitle}
                 </h3>
@@ -436,7 +436,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
             </div>
 
             <div id="type-holiday" className="space-y-4">
-              <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl font-medium text-[var(--ink)]">
                   {t.occasionsColTitle}
                 </h3>
@@ -457,7 +457,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
         )}
 
         {isCappedToFeaturedSix && onOpenCategoryTwo && (
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--border)]">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-xs text-[var(--muted)]">{t.featuredSixNotice}</p>
             <button
               type="button"
@@ -473,7 +473,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
         {/* TV Showroom Companion: Bath Bomb Marble Boxes + 2 Natural Loofahs */}
         {isTvMode && (
           <div className="pt-6 border-t border-[var(--border)] space-y-4">
-            <div>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3 shadow-sm">
               <p
                 className="text-[10.5px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
                 style={{ color: accentHex }}

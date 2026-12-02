@@ -5,8 +5,8 @@ export const GROOVE_SPECS: Record<
   { en: string; th: string; shortEn: string; shortTh: string }
 > = {
   diagonal: {
-    en: '3D Diagonal Botanical Channels',
-    th: 'ร่องขัดผิว 3 มิติแนวทแยง',
+    en: 'Diagonal Botanical Channels',
+    th: 'ร่องพฤกษศาสตร์แนวทแยง',
     shortEn: 'Diagonal Grooves',
     shortTh: 'ร่องแนวทแยง',
   },

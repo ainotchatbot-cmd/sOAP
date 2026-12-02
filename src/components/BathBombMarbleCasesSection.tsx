@@ -491,7 +491,7 @@ export const BathBombMarbleCasesSection: React.FC<BathBombMarbleCasesSectionProp
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
       <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-8">
-        <div className="border-b border-[var(--border)] pb-5 space-y-1">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm space-y-1">
           <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: accentHex }}>
             {t.bathCasesEyebrow}
           </p>

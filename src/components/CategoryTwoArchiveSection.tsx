@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Check, Eye, Heart, Sparkles, ZoomIn } from 'lucide-react';
 import {
   BRIGHT_5050_LINE,
+  BRIGHT_TRANSLUCENT_DUOS,
   DARK_5050_LINE,
   formatThb,
   HOLIDAY_EDITION_LINE,
@@ -88,7 +89,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
   const overflowSoaps = useMemo(
     () => [
       ...DARK_5050_LINE.slice(2),
-      ...BRIGHT_5050_LINE.slice(2),
+      ...BRIGHT_5050_LINE.slice(2).filter((s) => !s.id.startsWith('bright-duo-')),
       ...HOLIDAY_EDITION_LINE.slice(2),
     ],
     [],
@@ -395,8 +396,8 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
       <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-7">
-        {/* Clean Unboxed Header & Hairline Filters */}
-        <div className="space-y-4">
+        {/* Clean Boxed Header & Hairline Filters */}
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1 max-w-2xl">
               <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
@@ -475,10 +476,37 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
           </div>
         </div>
 
+        {/* Bright-Line 50/50 Translucent Dual-Accent Jewels Showcase */}
+        {kindFilter !== 'bath-bombs' && (lineFilter === 'all' || lineFilter === 'bright') && (
+          <div data-testid="bright-translucent-duos-section" className="space-y-4">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <p
+                  className="text-[10.5px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
+                  style={{ color: accentHex }}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{t.brightDuosEyebrow}</span>
+                </p>
+                <h3 className="font-serif text-2xl font-medium text-[var(--ink)]">
+                  {t.brightDuosHeading}
+                </h3>
+                <p className="text-xs text-[var(--muted)]">{t.brightDuosSub}</p>
+              </div>
+              <span className="text-xs text-[var(--muted)] tabular-figures shrink-0">
+                {BRIGHT_TRANSLUCENT_DUOS.length} {t.barsUnit} · {t.sizeFull}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-start">
+              {BRIGHT_TRANSLUCENT_DUOS.map(renderSoapCard)}
+            </div>
+          </div>
+        )}
+
         {/* Overflow Bar Soaps (Bright Left · Dark Middle · Events Right when All) */}
         {visibleSoaps.length > 0 && (
           <div className="space-y-4">
-            <div className="flex items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3 shadow-sm flex items-baseline justify-between gap-2">
               <h3 className="font-serif text-2xl font-medium text-[var(--ink)]">
                 {t.modeSoapsBtn}
               </h3>
@@ -490,7 +518,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
             {lineFilter === 'all' ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-start">
                 <div className="space-y-4">
-                  <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                     <span className="font-serif text-xl font-medium text-[var(--ink)]">
                       {t.brightColTitle}
                     </span>
@@ -504,7 +532,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                     <span className="font-serif text-xl font-medium text-[var(--ink)]">
                       {t.darkColTitle}
                     </span>
@@ -518,7 +546,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                     <span className="font-serif text-xl font-medium text-[var(--ink)]">
                       {t.occasionsColTitle}
                     </span>
@@ -542,7 +570,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
         {/* Overflow Bath Bombs (Bright Left · Dark Middle · Events Right when All) */}
         {visibleBombs.length > 0 && (
           <div className="space-y-4 pt-2">
-            <div className="flex items-baseline justify-between gap-2 border-b border-[var(--border)] pb-2">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3 shadow-sm flex items-baseline justify-between gap-2">
               <h3 className="font-serif text-2xl font-medium text-[var(--ink)]">
                 {t.modeBathBombsBtn}
               </h3>
@@ -554,7 +582,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
             {lineFilter === 'all' ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-start">
                 <div className="space-y-4">
-                  <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                     <span className="font-serif text-xl font-medium text-[var(--ink)]">
                       {t.brightColTitle}
                     </span>
@@ -568,7 +596,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                     <span className="font-serif text-xl font-medium text-[var(--ink)]">
                       {t.darkColTitle}
                     </span>
@@ -582,7 +610,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="border-b border-[var(--border)] pb-2 flex items-baseline justify-between gap-2">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-2.5 shadow-sm flex items-baseline justify-between gap-2">
                     <span className="font-serif text-xl font-medium text-[var(--ink)]">
                       {t.occasionsColTitle}
                     </span>
@@ -605,7 +633,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
 
         {/* Roman-Grooved Marble Boxes + 1 Natural Loofah + 1 Matching 50/50 Candle Underneath Category 2 */}
         <div className="pt-6 border-t border-[var(--border)] space-y-4">
-          <div className="space-y-1">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3 shadow-sm space-y-1">
             <p
               className="text-[10.5px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
               style={{ color: accentHex }}

@@ -52,6 +52,9 @@ import { RedesignedLogoMotif } from './components/RedesignedLogoMotif';
 import { BrandWordmark } from './components/BrandWordmark';
 import { FloatingSoapBubblesOverlay } from './components/FloatingSoapBubblesOverlay';
 import { HeroTopSellerCarousel } from './components/HeroTopSellerCarousel';
+import { MobileKitSwipeOverlay } from './components/MobileKitSwipeOverlay';
+import type { MobilePriceDisplayMode } from './components/MobilePriceSwitch';
+import type { ResolvedMobileRitualKit } from './data/mobileKitCatalog';
 import type { BagItem, OrderReceipt } from './components/BagWorkspace';
 import { MailingListBanner } from './components/MailingListBanner';
 import { CookieAdBanner } from './components/CookieAdBanner';
@@ -291,6 +294,18 @@ export default function App() {
   const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences>(() => loadCookiePreferences());
   const [isCookieModalOpen, setIsCookieModalOpen] = useState(false);
   const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
+  const [mobilePriceMode, setMobilePriceMode] = useState<MobilePriceDisplayMode>('upfront');
+  const [isMobileKitsOpen, setIsMobileKitsOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return (
+        window.innerWidth < 768 &&
+        window.sessionStorage.getItem('gb-mobile-kits-dismissed') !== '1'
+      );
+    } catch {
+      return window.innerWidth < 768;
+    }
+  });
   const [isAdminOpen, setIsAdminOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.location.hash === '#admin' || window.location.search.includes('admin=1');
@@ -1197,6 +1212,80 @@ export default function App() {
     [activeLocalAccount, cookiePrefs.savedHistory, highlightRecentItem, lang, user],
   );
 
+  const handleCloseMobileKits = useCallback(() => {
+    setIsMobileKitsOpen(false);
+    try {
+      window.sessionStorage.setItem('gb-mobile-kits-dismissed', '1');
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
+  const handleOrderMobileKit = useCallback(
+    (kit: ResolvedMobileRitualKit) => {
+      const kitTitle = lang === 'th' ? kit.titleTh : kit.titleEn;
+      const soapName = getSoapDisplay(kit.soap).name;
+      const bombName = lang === 'th' ? kit.bomb.nameTh : kit.bomb.nameEn;
+      const candleName = lang === 'th' ? kit.candle.nameTh : kit.candle.nameEn;
+      const loofahName = lang === 'th' ? kit.loofahNameTh : kit.loofahNameEn;
+      const chestTitle = lang === 'th' ? kit.chestTitleTh : kit.chestTitleEn;
+      const summarySubtitle = `${soapName} + ${bombName} + ${candleName} + ${chestTitle} (${loofahName})`;
+
+      setBagItems((prev) => {
+        const existing = prev.find((item) => item.cartKey === kit.id);
+        if (existing) {
+          return prev.map((item) =>
+            item.cartKey === kit.id ? { ...item, quantity: item.quantity + 1 } : item,
+          );
+        }
+        return [
+          ...prev,
+          {
+            cartKey: kit.id,
+            editionId: kit.soap.id,
+            name: `${kitTitle} (${t.mobileKitsBarLabel} + ${t.mobileKitsBombLabel} + ${t.mobileKitsCandleLabel} + ${t.mobileKitsChestLabel})`,
+            scentName: summarySubtitle,
+            priceUsd: kit.kitPriceThb,
+            quantity: 1,
+            imageUrl: kit.marbleChestImageUrl,
+            fallbackGradient: kit.soap.fallbackGradient,
+          },
+        ];
+      });
+
+      if (cookiePrefs.savedHistory) {
+        const historyPayload = {
+          itemId: kit.soap.id,
+          itemType: 'soap' as const,
+          title: kitTitle,
+          subtitle: summarySubtitle.slice(0, 190),
+          imageUrl: kit.marbleChestImageUrl,
+          priceThb: kit.kitPriceThb,
+        };
+        if (user) {
+          void recordUserHistory(user.uid, historyPayload).catch(() => {});
+        }
+        if (activeLocalAccount) {
+          setLocalHistory(recordLocalAccountHistory(activeLocalAccount.accountId, historyPayload));
+        }
+      }
+
+      highlightRecentItem(kit.id);
+    },
+    [
+      activeLocalAccount,
+      cookiePrefs.savedHistory,
+      getSoapDisplay,
+      highlightRecentItem,
+      lang,
+      t.mobileKitsBarLabel,
+      t.mobileKitsBombLabel,
+      t.mobileKitsCandleLabel,
+      t.mobileKitsChestLabel,
+      user,
+    ],
+  );
+
   const handleUpdateBagQuantity = (cartKey: string, delta: number) => {
     setBagItems((prev) =>
       prev
@@ -1338,7 +1427,7 @@ export default function App() {
           {/* Clean Single-Row Collection Mode Bar with Topic-Matched Hover Preview */}
           <div
             onMouseLeave={handleScheduleClearHover}
-            className="relative z-30 border-b border-[var(--border)] bg-[var(--canvas)]/72 backdrop-blur-md"
+            className="relative z-30 border-b border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md shadow-xs"
           >
             <div className="atelier-container py-2 flex items-center justify-center">
               <div
@@ -1587,6 +1676,16 @@ export default function App() {
                           <span>{t.bathNutritionBtn}</span>
                         </button>
                       )}
+
+                      <button
+                        type="button"
+                        data-testid="open-mobile-kits-btn"
+                        onClick={() => setIsMobileKitsOpen(true)}
+                        className="luxury-3d-pill inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: accentHex }} />
+                        <span>{t.mobileKitsOpenBtn}</span>
+                      </button>
                     </div>
                   </motion.div>
                 </div>
@@ -1601,6 +1700,8 @@ export default function App() {
                     wishlistIds={wishlistIds}
                     itemSoldDeltas={itemSoldDeltas}
                     totalSold={totalSoldCount}
+                    mobilePriceMode={mobilePriceMode}
+                    onChangeMobilePriceMode={setMobilePriceMode}
                     onToggleWishlist={handleToggleWishlist}
                     onOpenPodium={handleOpenPodium}
                     onOpenBombNutrition={handleOpenBombNutrition}
@@ -1955,8 +2056,8 @@ export default function App() {
           {/* Clean Maison Footer & Single Non-Duplicated Archival Correspondence Banner */}
           <footer className="relative z-10 border-t border-[var(--border)] bg-transparent py-8 sm:py-10">
             <div className="atelier-container space-y-5">
-              {/* Unboxed Hairline Quick-Jump Footer Strip */}
-              <div className="pb-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
+              {/* Boxed Frosted Quick-Jump Footer Strip */}
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <span className="text-xs font-medium text-[var(--muted)]">{t.originLocation}</span>
 
                 <nav className="flex flex-wrap items-center gap-5 text-xs font-medium text-[var(--muted)]">
@@ -2284,6 +2385,23 @@ export default function App() {
             />
           </Suspense>
         )}
+
+        {/* Ready-Made Mobile Finger-Swipe 6-Set Trio Ritual Deck */}
+        <MobileKitSwipeOverlay
+          isOpen={isMobileKitsOpen}
+          accentHex={accentHex}
+          accentTextHex={accentTextHex}
+          totalBagCount={totalBagCount}
+          priceMode={mobilePriceMode}
+          onChangePriceMode={setMobilePriceMode}
+          onCloseEnterFullSite={handleCloseMobileKits}
+          onOrderKit={handleOrderMobileKit}
+          onOpenBagDrawer={() => {
+            handleCloseMobileKits();
+            handleOpenBagDrawer();
+          }}
+          onZoomImage={setZoomTarget}
+        />
 
         {/* French Tricolor Bell-Pinch Smart Scroller with Type-Based Jump */}
         <SmartFrenchScroller

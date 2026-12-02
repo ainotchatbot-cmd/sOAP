@@ -697,7 +697,7 @@ export const SoapPodiumModal: React.FC<SoapPodiumModalProps> = ({
                           className="font-serif text-xs font-semibold tabular-figures"
                           style={{ color: accentHex }}
                         >
-                          pH {soap.nutritionFacts.pHLevel}
+                          {t.modalPhIdeal}
                         </span>
                       </div>
 

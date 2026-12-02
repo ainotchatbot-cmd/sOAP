@@ -43,7 +43,7 @@ export const PACKAGING_MARKER_SPECS: Record<PackagingMarkerId, PackagingMarkerSp
   'pearl-minerals': {
     id: 'pearl-minerals',
     shortTitle: 'Silk Amino & Coconut Cream',
-    specDetail: 'Botanical Silk Amino Complex & Cold-Pressed Thai Coconut Cream',
+    specDetail: 'Botanical Silk Amino Complex & Pure Virgin Thai Coconut Cream',
   },
 };
 

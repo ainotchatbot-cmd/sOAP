@@ -56,6 +56,7 @@ import {
 import { getDeterministicItemSoldBase } from '../services/atelierStoreService';
 import { ResilientImage } from './ResilientImage';
 import { SoapSideEmblems } from './SoapSideEmblems';
+import { MobilePriceDisplayMode, MobilePriceSwitch } from './MobilePriceSwitch';
 import type { ZoomableImageTarget } from './ImageZoomModal';
 
 export type CarouselCatalogMode = 'soaps' | 'bath-bombs' | 'fruit-duos' | 'category-2' | ArtEraId;
@@ -78,6 +79,8 @@ interface HeroTopSellerCarouselProps {
   onAddSoapToBag: (soap: SoapCreation, quantity: number, sizeTier: SoapSizeTier) => void;
   onAddBombToBag: (bomb: BathBombCreation, quantity: number, packTier: BathBombPackTier) => void;
   onAddVaultToBag?: (item: VaultPairedFormulation, variant: 'bar' | 'bomb' | 'pair') => void;
+  mobilePriceMode?: MobilePriceDisplayMode;
+  onChangeMobilePriceMode?: (next: MobilePriceDisplayMode) => void;
 }
 
 interface TopSellerCardData {
@@ -117,12 +120,18 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
   onAddSoapToBag,
   onAddBombToBag,
   onAddVaultToBag,
+  mobilePriceMode: controlledMobilePriceMode,
+  onChangeMobilePriceMode,
 }) => {
   const { lang, t, getSoapDisplay, translateIngredient } = useLanguage();
   const [quickViewItemId, setQuickViewItemId] = useState<string | null>(null);
   const [quickReservedId, setQuickReservedId] = useState<string | null>(null);
   const [comparedIds, setComparedIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [internalPriceMode, setInternalPriceMode] = useState<MobilePriceDisplayMode>('upfront');
+  const [revealedMobilePriceIds, setRevealedMobilePriceIds] = useState<Record<string, boolean>>({});
+  const activeMobilePriceMode = controlledMobilePriceMode ?? internalPriceMode;
+  const handleMobilePriceModeChange = onChangeMobilePriceMode ?? setInternalPriceMode;
 
   const isEraMode =
     mode === 'medieval' ||
@@ -964,7 +973,7 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
         aria-label={t.top3SoldCarouselLabel}
         data-testid="hero-top-seller-grid"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-3.5 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 min-w-0">
             <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: accentHex }} />
             <span
@@ -978,11 +987,23 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
             </span>
             <span className="text-xs font-semibold text-[var(--ink)] truncate">{subBrandName}</span>
           </div>
-          <span className="text-[11px] text-[var(--muted)] hidden sm:inline">
-            {lang === 'th'
-              ? 'ซื้อด่วนได้ทันที หรือเลือกเปรียบเทียบเคียงข้าง'
-              : 'Instant Quick Buy or select items to compare side-by-side'}
-          </span>
+
+          <div className="flex items-center gap-2 ml-auto">
+            <div className="md:hidden">
+              <MobilePriceSwitch
+                compact
+                mode={activeMobilePriceMode}
+                onChange={handleMobilePriceModeChange}
+                accentHex={accentHex}
+                accentTextHex={accentTextHex}
+              />
+            </div>
+            <span className="text-[11px] text-[var(--muted)] hidden md:inline">
+              {lang === 'th'
+                ? 'ซื้อด่วนได้ทันที หรือเลือกเปรียบเทียบเคียงข้าง'
+                : 'Instant Quick Buy or select items to compare side-by-side'}
+            </span>
+          </div>
         </div>
 
         {/* Always show all 3 Top Bestsellers cleanly across tablet & desktop */}
@@ -1049,7 +1070,11 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
                         >
                           #{item.rank} · {item.eraTag}
                         </span>
-                        <span className="text-xs font-bold tabular-figures text-white drop-shadow">
+                        <span
+                          className={`text-xs font-bold tabular-figures text-white drop-shadow ${
+                            activeMobilePriceMode === 'toggled' ? 'hidden md:inline' : ''
+                          }`}
+                        >
                           {formatThb(item.price)}
                         </span>
                       </div>
@@ -1121,6 +1146,29 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
                     </button>
                   </div>
 
+                  {activeMobilePriceMode === 'toggled' && (
+                    <div className="md:hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-card)]">
+                      <span className="text-[10.5px] font-medium text-[var(--muted)]">
+                        {t.comparePriceLabel}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid={`tap-reveal-price-${item.id}`}
+                        onClick={() =>
+                          setRevealedMobilePriceIds((prev) => ({
+                            ...prev,
+                            [item.id]: !prev[item.id],
+                          }))
+                        }
+                        className="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[11px] font-bold text-[var(--ink)] tabular-figures cursor-pointer"
+                      >
+                        {revealedMobilePriceIds[item.id]
+                          ? formatThb(item.price)
+                          : t.priceRevealTapLabel}
+                      </button>
+                    </div>
+                  )}
+
                   <button
                     type="button"
                     onClick={item.onReserveItem}
@@ -1137,7 +1185,14 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
                       <>
                         <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
                         <span>
-                          {t.quickBuyBtn} · {formatThb(item.price)}
+                          {activeMobilePriceMode === 'toggled' ? (
+                            <>
+                              {t.quickBuyBtn}
+                              <span className="hidden md:inline"> · {formatThb(item.price)}</span>
+                            </>
+                          ) : (
+                            `${t.quickBuyBtn} · ${formatThb(item.price)}`
+                          )}
                         </span>
                       </>
                     )}
