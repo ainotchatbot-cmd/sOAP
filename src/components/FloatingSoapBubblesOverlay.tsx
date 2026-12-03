@@ -155,11 +155,27 @@ const POP_SPARK_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
   const [poppedIds, setPoppedIds] = useState<Record<number, boolean>>({});
   const [generations, setGenerations] = useState<Record<number, number>>({});
+  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false,
+  );
   const bubbleRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const timersRef = useRef<number[]>([]);
   const poppedRef = useRef<Record<number, boolean>>({});
 
   poppedRef.current = poppedIds;
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(max-width: 639px)');
+    const onChange = (ev: MediaQueryListEvent) => setIsCompactViewport(ev.matches);
+    setIsCompactViewport(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+
+  const visibleBubbles = isCompactViewport ? FLOATING_BUBBLES.slice(0, 6) : FLOATING_BUBBLES;
 
   useEffect(() => {
     const handleBackgroundPointerDown = (e: PointerEvent) => {
@@ -176,8 +192,8 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
       const clickX = e.clientX;
       const clickY = e.clientY;
 
-      for (let i = FLOATING_BUBBLES.length - 1; i >= 0; i--) {
-        const bubble = FLOATING_BUBBLES[i];
+      for (let i = visibleBubbles.length - 1; i >= 0; i--) {
+        const bubble = visibleBubbles[i];
         if (poppedRef.current[bubble.id]) continue;
         const el = bubbleRefs.current[bubble.id];
         if (!el) continue;
@@ -206,7 +222,7 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
       window.removeEventListener('pointerdown', handleBackgroundPointerDown);
       timersRef.current.forEach((t) => window.clearTimeout(t));
     };
-  }, []);
+  }, [visibleBubbles]);
 
   return (
     <div
@@ -214,7 +230,7 @@ export const FloatingSoapBubblesOverlay: React.FC = React.memo(() => {
       data-testid="floating-bubbles-layer"
       className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none"
     >
-      {FLOATING_BUBBLES.map((bubble) => {
+      {visibleBubbles.map((bubble) => {
         const isPopped = Boolean(poppedIds[bubble.id]);
         const gen = generations[bubble.id] ?? 0;
         const shiftedLeft = ((bubble.leftPct + gen * 13) % 84) + 1;

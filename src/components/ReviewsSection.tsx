@@ -14,7 +14,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = memo(({ accentHex }
   return (
     <section
       id="reviews"
-      className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
+      className="cv-section relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
       <div className="atelier-container py-10 lg:py-12 2xl:py-16 space-y-6">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-5 py-3.5 flex flex-wrap items-baseline justify-between gap-3 shadow-sm">

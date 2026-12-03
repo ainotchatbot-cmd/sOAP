@@ -12,10 +12,15 @@ export default defineConfig(() => {
       },
     },
     build: {
+      cssCodeSplit: true,
+      assetsInlineLimit: 4096,
       chunkSizeWarningLimit: 750,
       rollupOptions: {
         output: {
           manualChunks(id) {
+            if (id.includes('/src/data/memberVaultCatalog') || id.includes('/src/data/bathBombs')) {
+              return 'catalog-extended';
+            }
             if (!id.includes('node_modules')) return undefined;
             if (id.includes('firebase') || id.includes('@firebase')) {
               return 'vendor-firebase';

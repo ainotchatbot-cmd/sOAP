@@ -61,6 +61,7 @@ import { CookieAdBanner } from './components/CookieAdBanner';
 import { SmartFrenchScroller } from './components/SmartFrenchScroller';
 import { LazyGallerySection, triggerRevealSection } from './components/LazyGallerySection';
 import { ImageZoomModal, type ZoomableImageTarget } from './components/ImageZoomModal';
+import { SeoHeadSync } from './components/SeoHeadSync';
 
 const TopTenDuosSection = lazy(() =>
   import('./components/TopTenDuosSection').then((m) => ({ default: m.TopTenDuosSection })),
@@ -213,6 +214,7 @@ export default function App() {
   });
   const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const hoverClearTimerRef = React.useRef<number | null>(null);
+  const scrollProgressRef = React.useRef<HTMLDivElement | null>(null);
 
   const [isAutoTvDetected, setIsAutoTvDetected] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -349,6 +351,32 @@ export default function App() {
     mql.addEventListener('change', onChange);
     return () => mql.removeEventListener('change', onChange);
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const bar = scrollProgressRef.current;
+      if (!bar) return;
+      const doc = document.documentElement;
+      const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [catalogMode, isTvMode]);
 
   useEffect(() => {
     void testFirestoreConnection();
@@ -1302,21 +1330,22 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SeoHeadSync catalogMode={catalogMode} lang={lang} />
       <div className="relative min-h-screen overflow-x-clip flex flex-col bg-transparent text-[var(--ink)] transition-colors duration-300">
         {/* Global Ambient Sky Layer + Per-Tab Floral Wallpapers + Gentle Sable Bubbles */}
         <StarfallNightAtmosphere preset={activePreset} catalogMode={catalogMode} />
         <FloatingSoapBubblesOverlay />
 
         {/* Clean 3-Zone Sticky Header (un-pins on ultra-short landscape phones to preserve viewport height) */}
-        <header className="atelier-sticky-header z-40 border-b border-[var(--border)] bg-[var(--canvas)]/84 backdrop-blur-md transition-colors duration-300">
-          <div className="atelier-container h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
+        <header className="atelier-sticky-header z-40 border-b border-[var(--border)] bg-[var(--canvas)]/88 backdrop-blur-md transition-colors duration-300">
+          <div className="atelier-container h-13 sm:h-16 flex items-center justify-between gap-2 sm:gap-6 lg:gap-8">
             <a
               href="#hero"
-              className="inline-flex items-center gap-2 sm:gap-2.5 text-[var(--ink)] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 text-[var(--ink)] whitespace-nowrap shrink-0 min-w-0"
             >
-              <RedesignedLogoMotif variant="original-3d" size={36} className="shrink-0" />
+              <RedesignedLogoMotif variant="original-3d" size={32} className="shrink-0 sm:scale-110" />
               <BrandWordmark
-                className="text-lg sm:text-xl lg:text-2xl font-medium text-[var(--ink)]"
+                className="text-base sm:text-xl lg:text-2xl font-medium text-[var(--ink)] truncate"
                 accentHex={accentHex}
               />
             </a>
@@ -1417,6 +1446,16 @@ export default function App() {
               </button>
             </div>
           </div>
+          <div
+            ref={scrollProgressRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left opacity-75"
+            style={{
+              backgroundColor: accentHex,
+              transform: 'scaleX(0)',
+              willChange: 'transform',
+            }}
+          />
         </header>
 
         {/* Balanced 1440px Editorial Gallery with smooth faded language transition */}
@@ -1429,11 +1468,11 @@ export default function App() {
             onMouseLeave={handleScheduleClearHover}
             className="relative z-30 border-b border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md shadow-xs"
           >
-            <div className="atelier-container py-2 flex items-center justify-center">
+            <div className="atelier-container py-1.5 sm:py-2 flex items-center justify-start lg:justify-center">
               <div
                 role="tablist"
                 aria-label="Collection Mode"
-                className="no-scrollbar inline-flex items-center gap-1 overflow-x-auto max-w-full whitespace-nowrap snap-x py-0.5"
+                className="no-scrollbar inline-flex items-center gap-1 overflow-x-auto max-w-full whitespace-nowrap snap-x py-0.5 pr-2"
               >
                 <button
                   type="button"
@@ -1442,14 +1481,15 @@ export default function App() {
                   onMouseEnter={() => handleTabMouseEnter('soaps')}
                   onFocus={() => handleTabMouseEnter('soaps')}
                   onClick={() => handleSelectCatalogMode('soaps')}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[36px] sm:min-h-0 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 min-h-[34px] sm:min-h-0 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
                   style={{
                     backgroundColor: catalogMode === 'soaps' ? accentHex : 'transparent',
                     color: catalogMode === 'soaps' ? accentTextHex : 'var(--muted)',
                   }}
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.modeSoapsBtn}</span>
+                  <span className="sm:hidden">{lang === 'th' ? 'สบู่' : 'Soaps'}</span>
+                  <span className="hidden sm:inline">{t.modeSoapsBtn}</span>
                 </button>
                 <button
                   type="button"
@@ -1458,14 +1498,15 @@ export default function App() {
                   onMouseEnter={() => handleTabMouseEnter('bath-bombs')}
                   onFocus={() => handleTabMouseEnter('bath-bombs')}
                   onClick={() => handleSelectCatalogMode('bath-bombs')}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[36px] sm:min-h-0 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 min-h-[34px] sm:min-h-0 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
                   style={{
                     backgroundColor: catalogMode === 'bath-bombs' ? accentHex : 'transparent',
                     color: catalogMode === 'bath-bombs' ? accentTextHex : 'var(--muted)',
                   }}
                 >
                   <ScrollText className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.modeBathBombsBtn}</span>
+                  <span className="sm:hidden">{lang === 'th' ? 'บาธบอมบ์' : 'Bombs'}</span>
+                  <span className="hidden sm:inline">{t.modeBathBombsBtn}</span>
                 </button>
                 <button
                   type="button"
@@ -1474,14 +1515,15 @@ export default function App() {
                   onMouseEnter={() => handleTabMouseEnter('fruit-duos')}
                   onFocus={() => handleTabMouseEnter('fruit-duos')}
                   onClick={() => handleSelectCatalogMode('fruit-duos')}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[36px] sm:min-h-0 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 min-h-[34px] sm:min-h-0 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
                   style={{
                     backgroundColor: catalogMode === 'fruit-duos' ? accentHex : 'transparent',
                     color: catalogMode === 'fruit-duos' ? accentTextHex : 'var(--muted)',
                   }}
                 >
                   <FlaskConical className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.modeFruitDuosBtn}</span>
+                  <span className="sm:hidden">{lang === 'th' ? 'ผลไม้' : 'Fruit'}</span>
+                  <span className="hidden sm:inline">{t.modeFruitDuosBtn}</span>
                 </button>
                 <button
                   type="button"
@@ -1490,21 +1532,23 @@ export default function App() {
                   onMouseEnter={() => handleTabMouseEnter('category-2')}
                   onFocus={() => handleTabMouseEnter('category-2')}
                   onClick={() => handleSelectCatalogMode('category-2')}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[36px] sm:min-h-0 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 min-h-[34px] sm:min-h-0 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
                   style={{
                     backgroundColor: catalogMode === 'category-2' ? accentHex : 'transparent',
                     color: catalogMode === 'category-2' ? accentTextHex : 'var(--muted)',
                   }}
                 >
                   <Layers className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.modeCategoryTwoBtn}</span>
+                  <span className="sm:hidden">{lang === 'th' ? 'ทั้งหมด' : 'Library'}</span>
+                  <span className="hidden sm:inline">{t.modeCategoryTwoBtn}</span>
                 </button>
 
-                <span aria-hidden="true" className="h-3.5 w-px bg-[var(--border)] mx-1 shrink-0" />
+                <span aria-hidden="true" className="h-3.5 w-px bg-[var(--border)] mx-0.5 sm:mx-1 shrink-0" />
 
                 {ART_ERAS.map((era) => {
                   const selected = catalogMode === era.id;
                   const eraBtnLabel = getEraBtnLabel(era.id);
+                  const compactEraLabel = eraBtnLabel.split('·')[0].trim();
                   return (
                     <button
                       key={era.id}
@@ -1514,13 +1558,14 @@ export default function App() {
                       onMouseEnter={() => handleTabMouseEnter(era.id)}
                       onFocus={() => handleTabMouseEnter(era.id)}
                       onClick={() => handleSelectCatalogMode(era.id)}
-                      className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[36px] sm:min-h-0 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
+                      className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 min-h-[34px] sm:min-h-0 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 snap-start"
                       style={{
                         backgroundColor: selected ? accentHex : 'transparent',
                         color: selected ? accentTextHex : 'var(--muted)',
                       }}
                     >
-                      <span>{eraBtnLabel}</span>
+                      <span className="sm:hidden">{compactEraLabel}</span>
+                      <span className="hidden sm:inline">{eraBtnLabel}</span>
                     </button>
                   );
                 })}
@@ -1550,8 +1595,8 @@ export default function App() {
             id="hero"
             className="relative border-b border-[var(--border)] bg-transparent overflow-hidden"
           >
-            <div className="atelier-container py-5 sm:py-7 lg:py-9">
-              <div className="hero-landscape-grid grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
+            <div className="atelier-container py-3 sm:py-6 lg:py-8">
+              <div className="hero-landscape-grid grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-8 items-start">
                 {/* Editorial Spotlight Card across full width for balanced proportions above the 3-card Top Sellers shelf */}
                 <div className="hero-landscape-col-copy md:col-span-12">
                   <motion.div
@@ -1559,25 +1604,27 @@ export default function App() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    className="hero-landscape-card luxury-3d-card p-5 sm:p-6 lg:p-8 bg-[var(--surface-card)]/94 backdrop-blur-md flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 sm:gap-6"
+                    className="hero-landscape-card luxury-3d-card p-3.5 sm:p-6 lg:p-8 bg-[var(--surface-card)]/94 backdrop-blur-md flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 sm:gap-6"
                   >
-                    <div className="space-y-3 max-w-2xl">
+                    <div className="space-y-1.5 sm:space-y-3 max-w-2xl">
                       <p
-                        className="text-[11px] font-semibold tracking-[0.14em] uppercase"
+                        className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase truncate"
                         style={{ color: accentHex }}
                       >
                         {activeEraMeta
                           ? lang === 'th'
-                            ? activeEraMeta.periodTagTh
-                            : activeEraMeta.periodTagEn
+                            ? activeEraMeta.periodTagTh.split('·')[0].trim()
+                            : activeEraMeta.periodTagEn.split('·')[0].trim()
                           : catalogMode === 'fruit-duos'
                             ? t.fruitDuosEyebrow
                             : catalogMode === 'category-2'
                               ? t.categoryTwoEyebrow
-                              : t.heroAtelierLabel}
+                              : lang === 'th'
+                                ? 'เมซงความหอมละมุน'
+                                : t.heroAtelierLabel}
                       </p>
 
-                      <div className="space-y-2.5">
+                      <div className="space-y-1 sm:space-y-2.5">
                         <h1 className="marshmallow-text font-serif fluid-hero-display tracking-tight text-[var(--ink)]">
                           <span className="block">
                             {activeEraMeta
@@ -1592,7 +1639,7 @@ export default function App() {
                                     ? t.categoryTwoHeading
                                     : t.heroLine1}
                           </span>
-                          <span className="block mt-1 rainbow-sparkle-text">
+                          <span className="block mt-0.5 sm:mt-1 rainbow-sparkle-text">
                             {activeEraMeta
                               ? lang === 'th'
                                 ? activeEraMeta.heroLine2Th
@@ -1610,7 +1657,7 @@ export default function App() {
                                     : t.heroLine2}
                           </span>
                         </h1>
-                        <p className="fluid-lead-copy text-[var(--muted)] max-w-xl">
+                        <p className="hidden sm:block fluid-lead-copy text-[var(--muted)] max-w-xl">
                           {activeEraMeta
                             ? lang === 'th'
                               ? activeEraMeta.heroSummaryTh
@@ -1627,13 +1674,13 @@ export default function App() {
                     </div>
 
                     {/* Primary & Secondary Editorial Actions */}
-                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
                       <a
                         href={activeEraMeta ? '#secret-vault' : '#collection'}
                         onClick={() =>
                           triggerRevealSection(activeEraMeta ? '#secret-vault' : '#collection')
                         }
-                        className="luxury-3d-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
+                        className="luxury-3d-pill inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
                         style={{ backgroundColor: accentHex, color: accentTextHex }}
                       >
                         <span>
@@ -1647,14 +1694,14 @@ export default function App() {
                                   ? t.modeCategoryTwoBtn
                                   : t.explore30}
                         </span>
-                        <ArrowDownRight className="w-4 h-4" />
+                        <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </a>
 
                       {activeEraMeta ? (
                         <a
                           href="#vault-marble-boxes"
                           onClick={() => triggerRevealSection('#secret-vault')}
-                          className="luxury-3d-pill inline-flex items-center px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                          className="luxury-3d-pill hidden sm:inline-flex items-center px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
                         >
                           {t.vaultEraCoffretEyebrow.split('·')[0].trim()}
                         </a>
@@ -1662,7 +1709,7 @@ export default function App() {
                         <a
                           href="#gifting"
                           onClick={() => triggerRevealSection('#gifting')}
-                          className="luxury-3d-pill inline-flex items-center px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                          className="luxury-3d-pill inline-flex items-center px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0"
                         >
                           {t.casesCta}
                         </a>
@@ -1670,7 +1717,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => handleOpenBombNutrition('bb-bright-white-wine')}
-                          className="luxury-3d-pill inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="luxury-3d-pill hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <ScrollText className="w-3.5 h-3.5" style={{ color: accentHex }} />
                           <span>{t.bathNutritionBtn}</span>
@@ -1681,7 +1728,7 @@ export default function App() {
                         type="button"
                         data-testid="open-mobile-kits-btn"
                         onClick={() => setIsMobileKitsOpen(true)}
-                        className="luxury-3d-pill inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="luxury-3d-pill inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--surface)] text-[var(--ink)] text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: accentHex }} />
                         <span>{t.mobileKitsOpenBtn}</span>
@@ -2041,9 +2088,14 @@ export default function App() {
             <ReviewsSection accentHex={accentHex} />
           </LazyGallerySection>
 
-          {/* SECTION 6: Botanical Guide & Mailing List */}
+          {/* SECTION 6: AI Ritual Summary, Botanical Guide & Mailing List */}
           <LazyGallerySection id="botanical-guide" minHeightClass="min-h-[300px]" rootMargin="440px 0px">
-            <SeoAtelierSection accentHex={accentHex} onSelectMode={handleSelectCatalogMode} />
+            <SeoAtelierSection
+              accentHex={accentHex}
+              accentTextHex={accentTextHex}
+              activeMode={catalogMode}
+              onSelectMode={handleSelectCatalogMode}
+            />
           </LazyGallerySection>
           <MailingListBanner
             accentHex={accentHex}

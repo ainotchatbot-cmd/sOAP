@@ -4,6 +4,10 @@ import { Sparkles } from 'lucide-react';
 interface ResilientImageProps {
   src: string;
   alt: string;
+  title?: string;
+  width?: number;
+  height?: number;
+  itemProp?: string;
   className?: string;
   fallbackTitle?: string;
   fallbackGradient?: string;
@@ -13,6 +17,10 @@ interface ResilientImageProps {
 export const ResilientImage: React.FC<ResilientImageProps> = memo(({
   src,
   alt,
+  title,
+  width = 800,
+  height = 800,
+  itemProp = 'image',
   className = 'w-full h-full object-cover',
   fallbackTitle = 'GentleBubble by AR',
   fallbackGradient = 'from-[#F3EAE8] via-[#FAF7F5] to-[#EBDAD7]',
@@ -41,9 +49,13 @@ export const ResilientImage: React.FC<ResilientImageProps> = memo(({
     <img
       src={src}
       alt={alt}
+      title={title ?? alt}
+      width={width}
+      height={height}
+      itemProp={itemProp}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      fetchPriority={priority ? 'high' : undefined}
+      fetchPriority={priority ? 'high' : 'low'}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

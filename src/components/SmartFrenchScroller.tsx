@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, FlaskConical, Layers, Sparkles } from 'lucide-react';
+import { ChevronDown, FlaskConical, Layers, Sparkles, X } from 'lucide-react';
 import { SoapLineKey } from '../data/palette';
 import { useLanguage } from '../data/i18n';
 import { triggerRevealSection } from './LazyGallerySection';
@@ -380,7 +380,7 @@ export const SmartFrenchScroller: React.FC<SmartFrenchScrollerProps> = ({
         setIsHovered(false);
       }}
       className={`fixed right-[max(0.25rem,env(safe-area-inset-right))] sm:right-[max(0.5rem,env(safe-area-inset-right))] top-[64px] sm:top-[72px] bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-stretch gap-2 select-none transition-opacity duration-300 ${
-        isVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-auto'
+        isVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
       {/* Discreet Sablé Type Menu Drawer when opened */}
@@ -391,9 +391,9 @@ export const SmartFrenchScroller: React.FC<SmartFrenchScrollerProps> = ({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 10, scale: 0.97 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="self-center w-48 sm:w-52 max-h-[calc(100dvh-5.5rem)] overflow-y-auto p-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-xl shadow-lg space-y-2"
+            className="self-center w-[min(68vw,13.5rem)] sm:w-52 max-h-[min(66dvh,calc(100dvh-5.5rem))] overflow-y-auto overscroll-contain p-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/96 backdrop-blur-xl shadow-lg space-y-2"
           >
-            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+            <div className="flex items-center justify-between gap-1.5 pb-1.5 border-b border-[var(--border)]">
               <div className="flex items-center gap-1.5 min-w-0">
                 {/* Tiny 3-Color Soap Bar Swatch */}
                 <span
@@ -408,9 +408,19 @@ export const SmartFrenchScroller: React.FC<SmartFrenchScrollerProps> = ({
                   {t.scrollerTypesBtn}
                 </span>
               </div>
-              <span className="text-[10px] tabular-figures text-[var(--muted)]">
-                {scrollPercent}%
-              </span>
+              <div className="flex items-center gap-1 shrink-0">
+                <span className="text-[10px] tabular-figures text-[var(--muted)]">
+                  {scrollPercent}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsTypeMenuOpen(false)}
+                  aria-label="Close"
+                  className="w-6 h-6 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </div>
             </div>
 
             {/* Quiet Collection Mode Toggle */}

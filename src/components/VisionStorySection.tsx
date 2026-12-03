@@ -20,12 +20,12 @@ export const VisionStorySection: React.FC<VisionStorySectionProps> = memo(({
   return (
     <section
       id="atelier"
-      className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
+      className="cv-section relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
       <div className="atelier-container py-10 lg:py-14 2xl:py-16">
-        {/* 3-Column Leveled Showcase: Biotech Founder Story | Owner Portrait | Walnut Soap Board */}
+        {/* 3-Column Leveled Showcase: Founder Story | Owner Portrait | Walnut Soap Board */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 2xl:gap-8 items-stretch">
-          {/* Card 1: Biotech Engineer Founder & Hobbies Story */}
+          {/* Card 1: Founder Craft Story & Passions */}
           <article className="luxury-3d-card md:col-span-2 lg:col-span-1 p-6 sm:p-7 flex flex-col justify-between gap-5 h-full">
             <div className="space-y-4">
               <div className="space-y-1.5">

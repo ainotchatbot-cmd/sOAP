@@ -19,6 +19,8 @@ import { getBombActivePercentText, getBombSideBadges } from '../data/fruitDuosCa
 import { useLanguage } from '../data/i18n';
 import { getPoeticBombMood } from '../data/poeticMoods';
 import { getDeterministicItemSoldBase } from '../services/atelierStoreService';
+import { type CatalogSortMode, sortCatalogItems } from '../utils/catalogSort';
+import { CatalogSortControl } from './CatalogSortControl';
 import { ResilientImage } from './ResilientImage';
 import { SoapSideEmblems } from './SoapSideEmblems';
 import { VintageParchmentTicket } from './VintageApothecaryBanner';
@@ -298,6 +300,7 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
     setInternalViewFilter(next);
     onChangeLineFilter?.(next);
   };
+  const [sortMode, setSortMode] = useState<CatalogSortMode>('curated');
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [packTierMap, setPackTierMap] = useState<Record<string, BathBombPackTier>>({});
   const [addedId, setAddedId] = useState<string | null>(null);
@@ -305,15 +308,31 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
 
   const isCappedToFeaturedSix = !isTvMode;
 
-  const darkBombs = isCappedToFeaturedSix
-    ? DARK_BATH_BOMBS.slice(0, viewFilter === 'parallel' ? 2 : 6)
-    : DARK_BATH_BOMBS;
-  const brightBombs = isCappedToFeaturedSix
-    ? BRIGHT_BATH_BOMBS.slice(0, viewFilter === 'parallel' ? 2 : 6)
-    : BRIGHT_BATH_BOMBS;
-  const holidayBombs = isCappedToFeaturedSix
-    ? HOLIDAY_BATH_BOMBS.slice(0, viewFilter === 'parallel' ? 2 : 6)
-    : HOLIDAY_BATH_BOMBS;
+  const sortBombList = (list: BathBombCreation[]) =>
+    sortCatalogItems(list, sortMode, (bomb) => ({
+      id: bomb.id,
+      name: lang === 'th' ? bomb.nameTh : bomb.nameEn,
+      price: BATH_BOMB_PRICE_TIERS[packTierMap[bomb.id] ?? 'single'],
+      soldCount: getDeterministicItemSoldBase(bomb.id) + (itemSoldDeltas[bomb.id] ?? 0),
+      scentIntensity: bomb.line === 'dark' ? 5 : bomb.line === 'holiday' ? 4 : 3,
+      goldToneRank: bomb.line === 'dark' ? 0 : 1,
+    }));
+
+  const darkBombs = sortBombList(
+    isCappedToFeaturedSix
+      ? DARK_BATH_BOMBS.slice(0, viewFilter === 'parallel' ? 2 : 6)
+      : DARK_BATH_BOMBS,
+  );
+  const brightBombs = sortBombList(
+    isCappedToFeaturedSix
+      ? BRIGHT_BATH_BOMBS.slice(0, viewFilter === 'parallel' ? 2 : 6)
+      : BRIGHT_BATH_BOMBS,
+  );
+  const holidayBombs = sortBombList(
+    isCappedToFeaturedSix
+      ? HOLIDAY_BATH_BOMBS.slice(0, viewFilter === 'parallel' ? 2 : 6)
+      : HOLIDAY_BATH_BOMBS,
+  );
 
   const handleAdd = (bomb: BathBombCreation) => {
     const qty = quantities[bomb.id] ?? 1;
@@ -367,10 +386,10 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
       id="collection"
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
-      <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-7">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
+      <div className="atelier-container py-6 sm:py-10 lg:py-14 2xl:py-16 space-y-5 sm:space-y-7">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-3.5 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
+          <div className="space-y-0.5 sm:space-y-1">
+            <p className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
               {t.bathCollectionEyebrow}
             </p>
             <h2 className="marshmallow-text font-serif fluid-section-display text-[var(--ink)]">
@@ -378,37 +397,46 @@ export const BathBombsSection: React.FC<BathBombsSectionProps> = memo(({
             </h2>
           </div>
 
-          <div
-            role="tablist"
-            aria-label={t.bathCollectionHeading}
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--surface-card)]/90 self-start lg:self-end shrink-0"
-          >
-            {(
-              [
-                { id: 'parallel', label: t.allLinesTab },
-                { id: 'bright', label: t.brightTab },
-                { id: 'dark', label: t.darkTab },
-                { id: 'holiday', label: t.occasionsTab },
-              ] as const
-            ).map((tab) => {
-              const isSelected = viewFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setViewFilter(tab.id)}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  style={{
-                    backgroundColor: isSelected ? accentHex : 'transparent',
-                    color: isSelected ? accentTextHex : 'var(--muted)',
-                  }}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-start lg:self-end">
+            <div
+              role="tablist"
+              aria-label={t.bathCollectionHeading}
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--surface-card)]/90"
+            >
+              {(
+                [
+                  { id: 'parallel', label: t.allLinesTab },
+                  { id: 'bright', label: t.brightTab },
+                  { id: 'dark', label: t.darkTab },
+                  { id: 'holiday', label: t.occasionsTab },
+                ] as const
+              ).map((tab) => {
+                const isSelected = viewFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setViewFilter(tab.id)}
+                    className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    style={{
+                      backgroundColor: isSelected ? accentHex : 'transparent',
+                      color: isSelected ? accentTextHex : 'var(--muted)',
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <CatalogSortControl
+              value={sortMode}
+              onChange={setSortMode}
+              accentHex={accentHex}
+              compact
+            />
           </div>
         </div>
 

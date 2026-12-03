@@ -21,6 +21,8 @@ import { useLanguage } from '../data/i18n';
 import { getPoeticSoapMood } from '../data/poeticMoods';
 import { getDeterministicItemSoldBase } from '../services/atelierStoreService';
 import { SABLE_CARD_HOVER } from '../utils/sableMotion';
+import { type CatalogSortMode, sortCatalogItems } from '../utils/catalogSort';
+import { CatalogSortControl } from './CatalogSortControl';
 import { ResilientImage } from './ResilientImage';
 import { SoapSideEmblems } from './SoapSideEmblems';
 import { VintageParchmentTicket } from './VintageApothecaryBanner';
@@ -64,14 +66,34 @@ export const LuxuryFruitDuosSection: React.FC<LuxuryFruitDuosSectionProps> = mem
 }) => {
   const { lang, t, getSoapDisplay, getCaseDisplay } = useLanguage();
   const [colorFilter, setColorFilter] = useState<'all' | FruitDuoColorway>('all');
+  const [sortMode, setSortMode] = useState<CatalogSortMode>('curated');
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [sizeTierMap, setSizeTierMap] = useState<Record<string, SoapSizeTier>>({});
   const [addedId, setAddedId] = useState<string | null>(null);
   const [addedBoxId, setAddedBoxId] = useState<string | null>(null);
 
-  const brightItems = LUXURY_FRUIT_DUOS_LINE.filter((s) => s.colorway === 'bright');
-  const darkItems = LUXURY_FRUIT_DUOS_LINE.filter((s) => s.colorway === 'dark');
-  const holidayItems = LUXURY_FRUIT_DUOS_LINE.filter((s) => s.colorway === 'holiday');
+  const sortDuoList = (list: FruitDuoCreation[]) =>
+    sortCatalogItems(list, sortMode, (duo) => {
+      const tier = sizeTierMap[duo.id] ?? 'full';
+      const unitPrice =
+        tier === 'small'
+          ? duo.slice100gUsd
+          : tier === 'mega'
+            ? duo.hugeBlockThb ?? SOAP_PRICE_TIERS.mega
+            : duo.priceUsd;
+      return {
+        id: duo.id,
+        name: getSoapDisplay(duo).name,
+        price: unitPrice,
+        soldCount: getDeterministicItemSoldBase(duo.id) + (itemSoldDeltas[duo.id] ?? 0),
+        scentIntensity: duo.scentIntensity,
+        goldToneRank: duo.edibleGoldLeaf === 'rose-gold' ? 0 : 1,
+      };
+    });
+
+  const brightItems = sortDuoList(LUXURY_FRUIT_DUOS_LINE.filter((s) => s.colorway === 'bright'));
+  const darkItems = sortDuoList(LUXURY_FRUIT_DUOS_LINE.filter((s) => s.colorway === 'dark'));
+  const holidayItems = sortDuoList(LUXURY_FRUIT_DUOS_LINE.filter((s) => s.colorway === 'holiday'));
 
   const handleReserve = (duo: FruitDuoCreation, e: React.MouseEvent<HTMLButtonElement>) => {
     const qty = quantities[duo.id] ?? 1;
@@ -319,52 +341,61 @@ export const LuxuryFruitDuosSection: React.FC<LuxuryFruitDuosSectionProps> = mem
       id="fruit-duos-collection"
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
-      <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-8">
+      <div className="atelier-container py-6 sm:py-10 lg:py-14 2xl:py-16 space-y-5 sm:space-y-8">
         {/* Clean Boxed Editorial Section Header */}
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1 max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-3.5 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
+          <div className="space-y-0.5 sm:space-y-1 max-w-2xl">
+            <p className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
               {t.fruitDuosEyebrow}
             </p>
             <h2 className="marshmallow-text font-serif fluid-section-display text-[var(--ink)]">
               {t.fruitDuosHeading}
             </h2>
-            <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+            <p className="hidden sm:block text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
               {t.fruitDuosSub}
             </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label={t.fruitDuosHeading}
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--surface-card)]/90 self-start lg:self-end shrink-0"
-          >
-            {(
-              [
-                { id: 'all', label: t.allLinesTab },
-                { id: 'bright', label: t.brightTab },
-                { id: 'dark', label: t.darkTab },
-                { id: 'holiday', label: t.occasionsTab },
-              ] as const
-            ).map((tab) => {
-              const selected = colorFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setColorFilter(tab.id)}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  style={{
-                    backgroundColor: selected ? accentHex : 'transparent',
-                    color: selected ? accentTextHex : 'var(--muted)',
-                  }}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-start lg:self-end">
+            <div
+              role="tablist"
+              aria-label={t.fruitDuosHeading}
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--surface-card)]/90"
+            >
+              {(
+                [
+                  { id: 'all', label: t.allLinesTab },
+                  { id: 'bright', label: t.brightTab },
+                  { id: 'dark', label: t.darkTab },
+                  { id: 'holiday', label: t.occasionsTab },
+                ] as const
+              ).map((tab) => {
+                const selected = colorFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setColorFilter(tab.id)}
+                    className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    style={{
+                      backgroundColor: selected ? accentHex : 'transparent',
+                      color: selected ? accentTextHex : 'var(--muted)',
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <CatalogSortControl
+              value={sortMode}
+              onChange={setSortMode}
+              accentHex={accentHex}
+              compact
+            />
           </div>
         </div>
 

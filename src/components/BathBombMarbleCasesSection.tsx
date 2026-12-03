@@ -490,15 +490,15 @@ export const BathBombMarbleCasesSection: React.FC<BathBombMarbleCasesSectionProp
       id="gifting"
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
-      <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-8">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm space-y-1">
-          <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: accentHex }}>
+      <div className="atelier-container py-6 sm:py-10 lg:py-14 2xl:py-16 space-y-6 sm:space-y-8">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-3.5 sm:p-5 shadow-sm space-y-1">
+          <p className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: accentHex }}>
             {t.bathCasesEyebrow}
           </p>
           <h2 className="marshmallow-text font-serif fluid-section-display font-medium text-[var(--ink)] balance-text">
             {t.bathCasesHeading}
           </h2>
-          <p className="text-xs text-[var(--muted)] tabular-figures">
+          <p className="hidden sm:block text-xs text-[var(--muted)] tabular-figures">
             {t.bathCasesSubSummary}
           </p>
         </div>

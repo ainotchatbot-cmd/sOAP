@@ -57,6 +57,8 @@ import { getDeterministicItemSoldBase } from '../services/atelierStoreService';
 import { ResilientImage } from './ResilientImage';
 import { SoapSideEmblems } from './SoapSideEmblems';
 import { MobilePriceDisplayMode, MobilePriceSwitch } from './MobilePriceSwitch';
+import { CatalogSortControl } from './CatalogSortControl';
+import { CatalogSortMode, sortCatalogItems } from '../utils/catalogSort';
 import type { ZoomableImageTarget } from './ImageZoomModal';
 
 export type CarouselCatalogMode = 'soaps' | 'bath-bombs' | 'fruit-duos' | 'category-2' | ArtEraId;
@@ -129,6 +131,7 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
   const [comparedIds, setComparedIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [internalPriceMode, setInternalPriceMode] = useState<MobilePriceDisplayMode>('upfront');
+  const [sortMode, setSortMode] = useState<CatalogSortMode>('bestselling');
   const [revealedMobilePriceIds, setRevealedMobilePriceIds] = useState<Record<string, boolean>>({});
   const activeMobilePriceMode = controlledMobilePriceMode ?? internalPriceMode;
   const handleMobilePriceModeChange = onChangeMobilePriceMode ?? setInternalPriceMode;
@@ -145,7 +148,7 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
     [itemSoldDeltas],
   );
 
-  // Dynamically rank Top 3 Sold Items inside each category/era tab
+  // Dynamically rank or sort Top 3 items inside each category/era tab
   const soapSlides = useMemo<SoapCreation[]>(() => {
     const pool: SoapCreation[] =
       mode === 'fruit-duos'
@@ -162,10 +165,15 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
               ...HOLIDAY_EDITION_LINE.slice(0, 2),
             ];
 
-    return [...pool]
-      .sort((a, b) => getSoldCount(b.id) - getSoldCount(a.id))
-      .slice(0, 3);
-  }, [getSoldCount, mode]);
+    return sortCatalogItems(pool, sortMode, (soap) => ({
+      id: soap.id,
+      name: getSoapDisplay(soap).name,
+      price: soap.priceUsd,
+      soldCount: getSoldCount(soap.id),
+      scentIntensity: soap.scentIntensity,
+      goldToneRank: getSoapGoldLeafType(soap) === 'rose-gold' ? 1 : 0,
+    })).slice(0, 3);
+  }, [getSoapDisplay, getSoldCount, mode, sortMode]);
 
   const bombSlides = useMemo<BathBombCreation[]>(() => {
     const pool = [
@@ -173,14 +181,28 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
       ...DARK_BATH_BOMBS.slice(0, 2),
       ...HOLIDAY_BATH_BOMBS.slice(0, 2),
     ];
-    return [...pool].sort((a, b) => getSoldCount(b.id) - getSoldCount(a.id)).slice(0, 3);
-  }, [getSoldCount]);
+    return sortCatalogItems(pool, sortMode, (bomb) => ({
+      id: bomb.id,
+      name: lang === 'th' ? bomb.nameTh : bomb.nameEn,
+      price: BATH_BOMB_PRICE_TIERS.single,
+      soldCount: getSoldCount(bomb.id),
+      scentIntensity: bomb.line === 'dark' ? 5 : 4,
+      goldToneRank: bomb.edibleGoldLeaf === 'rose-gold' ? 1 : 0,
+    })).slice(0, 3);
+  }, [getSoldCount, lang, sortMode]);
 
   const eraSlides = useMemo<VaultPairedFormulation[]>(() => {
     if (!isEraMode) return [];
     const pool = VAULT_PAIRED_FORMULATIONS.filter((p) => p.eraId === mode);
-    return [...pool].sort((a, b) => getSoldCount(b.id) - getSoldCount(a.id)).slice(0, 3);
-  }, [getSoldCount, isEraMode, mode]);
+    return sortCatalogItems(pool, sortMode, (pair) => ({
+      id: pair.id,
+      name: pair.brandName,
+      price: VAULT_PRICING.pairedDuoThb,
+      soldCount: getSoldCount(pair.id),
+      scentIntensity: 5,
+      goldToneRank: pair.goldLeafTone === 'pink-gold' ? 1 : 0,
+    })).slice(0, 3);
+  }, [getSoldCount, isEraMode, mode, sortMode]);
 
   useEffect(() => {
     setQuickViewItemId(null);
@@ -988,7 +1010,13 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
             <span className="text-xs font-semibold text-[var(--ink)] truncate">{subBrandName}</span>
           </div>
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex flex-wrap items-center gap-2 ml-auto">
+            <CatalogSortControl
+              compact
+              value={sortMode}
+              onChange={setSortMode}
+              accentHex={accentHex}
+            />
             <div className="md:hidden">
               <MobilePriceSwitch
                 compact
@@ -998,7 +1026,7 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
                 accentTextHex={accentTextHex}
               />
             </div>
-            <span className="text-[11px] text-[var(--muted)] hidden md:inline">
+            <span className="text-[11px] text-[var(--muted)] hidden xl:inline">
               {lang === 'th'
                 ? 'ซื้อด่วนได้ทันที หรือเลือกเปรียบเทียบเคียงข้าง'
                 : 'Instant Quick Buy or select items to compare side-by-side'}
@@ -1007,7 +1035,7 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
         </div>
 
         {/* Always show all 3 Top Bestsellers cleanly across tablet & desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 2xl:gap-7 items-stretch">
           {topThreeCards.map((item) => {
             const isCardWishlisted = wishlistIds.includes(item.id);
             const isCardReserved = quickReservedId === item.id;
@@ -1016,24 +1044,37 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
               <motion.article
                 key={item.id}
                 data-testid="hero-top-seller-card"
+                itemScope
+                itemType="https://schema.org/Product"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.28, delay: (item.rank - 1) * 0.05 }}
                 className="luxury-3d-card overflow-hidden flex flex-col justify-between bg-[var(--surface-card)]/95"
               >
+                <meta itemProp="brand" content="GentleBubble by AR" />
+                <meta itemProp="sku" content={item.id} />
+                <span itemProp="offers" itemScope itemType="https://schema.org/Offer" className="hidden">
+                  <meta itemProp="priceCurrency" content="THB" />
+                  <meta itemProp="price" content={String(item.price)} />
+                  <link itemProp="availability" href="https://schema.org/InStock" />
+                </span>
                 <div>
-                  <div
+                  <figure
                     onClick={() => setQuickViewItemId(item.id)}
                     className="relative aspect-square w-full overflow-hidden bg-[var(--surface)] cursor-pointer group"
                   >
                     <ResilientImage
                       src={item.imageUrl}
                       alt={item.imageAlt}
+                      title={`${item.name} — GentleBubble by AR Bangkok`}
                       fallbackTitle={item.name}
                       fallbackGradient={item.fallbackGradient}
-                      priority
+                      priority={item.rank === 1}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />
+                    <figcaption className="sr-only">
+                      {item.name} — {item.activePercentText}. {item.subtitle}. {item.craftDetail}.
+                    </figcaption>
                     <SoapSideEmblems badges={item.badges} />
 
                     {onZoomImage && (
@@ -1078,16 +1119,22 @@ export const HeroTopSellerCarousel: React.FC<HeroTopSellerCarouselProps> = ({
                           {formatThb(item.price)}
                         </span>
                       </div>
-                      <p className="font-serif text-base font-bold leading-tight text-white truncate drop-shadow-sm">
+                      <p
+                        itemProp="name"
+                        className="font-serif text-base font-bold leading-tight text-white truncate drop-shadow-sm"
+                      >
                         {item.name}
                       </p>
-                      <p className="text-[10.5px] font-semibold text-amber-200 truncate tabular-figures">
+                      <p
+                        itemProp="description"
+                        className="text-[10.5px] font-semibold text-amber-200 truncate tabular-figures"
+                      >
                         {item.activePercentText} · {item.subtitle}
                       </p>
                     </div>
 
                     <div aria-hidden="true" className="shimmer z-20" />
-                  </div>
+                  </figure>
                 </div>
 
                 {/* Card Footer: Quick View + Compare toggle + Instant Quick Buy */}

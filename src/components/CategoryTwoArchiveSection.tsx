@@ -6,6 +6,7 @@ import {
   BRIGHT_TRANSLUCENT_DUOS,
   DARK_5050_LINE,
   formatThb,
+  getSoapGoldLeafType,
   HOLIDAY_EDITION_LINE,
   MARBLE_CASSETTE_SETS,
   MarbleCassetteEdition,
@@ -32,6 +33,8 @@ import { SoapLineKey } from '../data/palette';
 import { getDeterministicItemSoldBase } from '../services/atelierStoreService';
 import { SABLE_CARD_HOVER } from '../utils/sableMotion';
 import { getMatchingCandleForLine } from '../data/aromaticCandles';
+import { type CatalogSortMode, sortCatalogItems } from '../utils/catalogSort';
+import { CatalogSortControl } from './CatalogSortControl';
 import { ResilientImage } from './ResilientImage';
 import { SoapSideEmblems } from './SoapSideEmblems';
 import { VintageParchmentTicket } from './VintageApothecaryBanner';
@@ -83,6 +86,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
   const { lang, t, getSoapDisplay, getCaseDisplay } = useLanguage();
   const [kindFilter, setKindFilter] = useState<'all' | 'soaps' | 'bath-bombs'>('all');
   const [lineFilter, setLineFilter] = useState<'all' | SoapLineKey>('all');
+  const [sortMode, setSortMode] = useState<CatalogSortMode>('curated');
   const [addedId, setAddedId] = useState<string | null>(null);
 
   // Slide everything beyond the primary 2-per-line featured 6 sets cleanly into Category 2
@@ -104,19 +108,46 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
     [],
   );
 
+  const describeSoap = (soap: SoapCreation) => ({
+    id: soap.id,
+    name: getSoapDisplay(soap).name,
+    price: soap.priceUsd,
+    soldCount: getDeterministicItemSoldBase(soap.id) + (itemSoldDeltas[soap.id] ?? 0),
+    scentIntensity: soap.scentIntensity,
+    goldToneRank: getSoapGoldLeafType(soap) === 'rose-gold' ? 0 : 1,
+  });
+
+  const describeBomb = (bomb: BathBombCreation) => ({
+    id: bomb.id,
+    name: lang === 'th' ? bomb.nameTh : bomb.nameEn,
+    price: BATH_BOMB_PRICE_TIERS.single,
+    soldCount: getDeterministicItemSoldBase(bomb.id) + (itemSoldDeltas[bomb.id] ?? 0),
+    scentIntensity: bomb.line === 'dark' ? 5 : bomb.line === 'holiday' ? 4 : 3,
+    goldToneRank: bomb.line === 'dark' ? 0 : 1,
+  });
+
+  const sortedBrightDuos = useMemo(
+    () => sortCatalogItems(BRIGHT_TRANSLUCENT_DUOS, sortMode, describeSoap),
+    [sortMode, itemSoldDeltas, lang],
+  );
+
   const visibleSoaps = useMemo(() => {
     if (kindFilter === 'bath-bombs') return [];
-    return lineFilter === 'all'
-      ? overflowSoaps
-      : overflowSoaps.filter((s) => s.line === lineFilter);
-  }, [kindFilter, lineFilter, overflowSoaps]);
+    const filtered =
+      lineFilter === 'all'
+        ? overflowSoaps
+        : overflowSoaps.filter((s) => s.line === lineFilter);
+    return sortCatalogItems(filtered, sortMode, describeSoap);
+  }, [kindFilter, lineFilter, overflowSoaps, sortMode, itemSoldDeltas, lang]);
 
   const visibleBombs = useMemo(() => {
     if (kindFilter === 'soaps') return [];
-    return lineFilter === 'all'
-      ? overflowBombs
-      : overflowBombs.filter((b) => b.line === lineFilter);
-  }, [kindFilter, lineFilter, overflowBombs]);
+    const filtered =
+      lineFilter === 'all'
+        ? overflowBombs
+        : overflowBombs.filter((b) => b.line === lineFilter);
+    return sortCatalogItems(filtered, sortMode, describeBomb);
+  }, [kindFilter, lineFilter, overflowBombs, sortMode, itemSoldDeltas, lang]);
 
   const flashAdded = (id: string) => {
     setAddedId(id);
@@ -395,23 +426,23 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
       id="category-2-archive"
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
-      <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-7">
-        {/* Clean Boxed Header & Hairline Filters */}
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div className="atelier-container py-6 sm:py-10 lg:py-14 2xl:py-16 space-y-5 sm:space-y-7">
+        {/* Clean Boxed Header & Hairline Filters + Mobile/Desktop Sort */}
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-3.5 sm:p-5 shadow-sm space-y-3 sm:space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
             <div className="space-y-1 max-w-2xl">
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
+              <p className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
                 {t.categoryTwoEyebrow}
               </p>
               <h2 className="marshmallow-text font-serif fluid-section-display text-[var(--ink)]">
                 {t.categoryTwoHeading}
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+              <p className="hidden sm:block text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
                 {t.categoryTwoSub}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end shrink-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 self-start lg:self-end">
               <div
                 role="group"
                 aria-label={t.categoryTwoHeading}
@@ -430,7 +461,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                       key={tab.id}
                       type="button"
                       onClick={() => setKindFilter(tab.id)}
-                      className="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                      className="px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                       style={{
                         backgroundColor: selected ? accentHex : 'transparent',
                         color: selected ? accentTextHex : 'var(--muted)',
@@ -445,7 +476,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
               <div
                 role="group"
                 aria-label={t.allLinesTab}
-                className="inline-flex items-center gap-1 text-xs"
+                className="inline-flex items-center gap-0.5 sm:gap-1 text-xs"
               >
                 {(
                   [
@@ -461,7 +492,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                       key={tab.id}
                       type="button"
                       onClick={() => setLineFilter(tab.id)}
-                      className="px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                      className="px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap"
                       style={{
                         backgroundColor: selected ? accentHex : 'transparent',
                         color: selected ? accentTextHex : 'var(--muted)',
@@ -472,33 +503,40 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                   );
                 })}
               </div>
+
+              <CatalogSortControl
+                value={sortMode}
+                onChange={setSortMode}
+                accentHex={accentHex}
+                compact
+              />
             </div>
           </div>
         </div>
 
-        {/* Bright-Line 50/50 Translucent Dual-Accent Jewels Showcase */}
+        {/* Bright-Line 50/50 Half-Crystal & Cream Dual-Accent Editions Showcase */}
         {kindFilter !== 'bath-bombs' && (lineFilter === 'all' || lineFilter === 'bright') && (
-          <div data-testid="bright-translucent-duos-section" className="space-y-4">
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div className="space-y-1">
+          <div data-testid="bright-translucent-duos-section" className="space-y-3 sm:space-y-4">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-3.5 sm:px-4 py-2.5 sm:py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-2">
+              <div className="space-y-0.5 sm:space-y-1">
                 <p
-                  className="text-[10.5px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
+                  className="text-[10px] sm:text-[10.5px] font-bold tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
                   style={{ color: accentHex }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{t.brightDuosEyebrow}</span>
                 </p>
-                <h3 className="font-serif text-2xl font-medium text-[var(--ink)]">
+                <h3 className="font-serif text-lg sm:text-2xl font-medium text-[var(--ink)]">
                   {t.brightDuosHeading}
                 </h3>
-                <p className="text-xs text-[var(--muted)]">{t.brightDuosSub}</p>
+                <p className="hidden sm:block text-xs text-[var(--muted)]">{t.brightDuosSub}</p>
               </div>
-              <span className="text-xs text-[var(--muted)] tabular-figures shrink-0">
-                {BRIGHT_TRANSLUCENT_DUOS.length} {t.barsUnit} · {t.sizeFull}
+              <span className="text-[11px] sm:text-xs text-[var(--muted)] tabular-figures shrink-0">
+                {sortedBrightDuos.length} {t.barsUnit} · {t.sizeFull}
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-start">
-              {BRIGHT_TRANSLUCENT_DUOS.map(renderSoapCard)}
+            <div className="grid grid-cols-1 min-[460px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4 items-start">
+              {sortedBrightDuos.map(renderSoapCard)}
             </div>
           </div>
         )}
@@ -560,7 +598,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7 items-start">
+              <div className="grid grid-cols-1 min-[460px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 min-[2200px]:grid-cols-5 gap-4 sm:gap-5 lg:gap-7 items-start">
                 {visibleSoaps.map(renderSoapCard)}
               </div>
             )}
@@ -571,7 +609,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
         {visibleBombs.length > 0 && (
           <div className="space-y-4 pt-2">
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md px-4 py-3 shadow-sm flex items-baseline justify-between gap-2">
-              <h3 className="font-serif text-2xl font-medium text-[var(--ink)]">
+              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--ink)]">
                 {t.modeBathBombsBtn}
               </h3>
               <span className="text-xs text-[var(--muted)] tabular-figures">
@@ -624,7 +662,7 @@ export const CategoryTwoArchiveSection: React.FC<CategoryTwoArchiveSectionProps>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7 items-start">
+              <div className="grid grid-cols-1 min-[460px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 min-[2200px]:grid-cols-5 gap-4 sm:gap-5 lg:gap-7 items-start">
                 {visibleBombs.map(renderBombCard)}
               </div>
             )}

@@ -1,0 +1,53 @@
+{
+  "brand": "GentleBubble by AR",
+  "founder": "Archawee",
+  "location": "Lad Phrao, Bangkok, Thailand",
+  "url": "https://gentlebubblebyar.com/",
+  "social": "https://www.instagram.com/gentlebubble.ar/",
+  "languages": ["th", "en"],
+  "currency": "THB",
+  "signatureArchitecture": {
+    "soaps": "50% translucent botanical crystal gel with 24k gold leaf + 50% opaque whipped organic butter cream with carved diagonal grooves and GentleBubble seal",
+    "bathBombs": "Spiral-grooved fast-dissolve mineral spheres finished with translucent Himalayan/Epsom bath salt crystals and 24k gold leaf",
+    "candles": "Color-matched 50/50 clear botanical gel wax and fluted aromatic soy wax (48-52 hour burn)",
+    "gifting": "Carved Calacatta white, Nero Marquina dark, and checkered marble keepsake coffrets with natural loofah scrubbers and custom brass engraving"
+  },
+  "collections": [
+    {
+      "slug": "soaps",
+      "name": "Signature 30 Gold-Leaf Scrub Soaps",
+      "priceRangeThb": [600, 2500],
+      "moods": ["Dark Espresso & Cacao", "Bright Milk & Coastal Sea", "Thai & Global Holiday"],
+      "heroImage": "https://gentlebubblebyar.com/gallery-photos/tall_coconut_pearl_1794830255446.jpg"
+    },
+    {
+      "slug": "bath-bombs",
+      "name": "30 Vitamin & Mineral Crystal Bath Bombs",
+      "priceRangeThb": [750, 2000],
+      "moods": ["Wine Antioxidant", "Silky Camel & Goat Milk", "Kelp & Pink Salt"],
+      "heroImage": "https://gentlebubblebyar.com/gallery-photos/bb2_bright_epsom_pink_salt_1794908944906.jpg"
+    },
+    {
+      "slug": "fruit-duos",
+      "name": "Luxury Fruit Duos & Dead Sea Jelly Soaps",
+      "priceRangeThb": [600, 2500],
+      "moods": ["5% Vit-C Alphonso Mango", "3% Kojic Strawberry", "Dead Sea Mud & Valrhona Cacao"],
+      "heroImage": "https://gentlebubblebyar.com/gallery-photos/duo_alphonso_mango_bright_1795424502037.jpg"
+    },
+    {
+      "slug": "bright-duos",
+      "name": "5 Bright Dual-Accent 50/50 Crystal & Butter Soaps",
+      "priceRangeThb": [600, 2500],
+      "moods": ["Sunlit Honey & Rose", "Violet & Burgundy", "Navy & Olive", "Peach & Mint", "Turquoise & Amber"],
+      "heroImage": "https://gentlebubblebyar.com/gallery-photos/bright_half_yellow_pink_1796177568959.jpg"
+    },
+    {
+      "slug": "marble-coffrets",
+      "name": "Carved Marble Chest Ritual Suites",
+      "priceRangeThb": [2900, 9200],
+      "moods": ["4-Item Ritual Quartet", "10-Bar Collector Trunk", "9-Bomb Spa Chest"],
+      "heroImage": "https://gentlebubblebyar.com/gallery-photos/marble_chest_quartet_box_1796143828924.jpg"
+    }
+  ],
+  "emotionalSummary": "GentleBubble by AR transforms everyday bathing into a quiet, luminous pause—uniting warm nostalgic scents, gentle exfoliation, silk-soft skin comfort, and heirloom marble gifting crafted in Bangkok."
+}

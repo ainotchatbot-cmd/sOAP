@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express, { type NextFunction, type Request, type Response } from 'express';
+import { GoogleGenAI } from '@google/genai';
 import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
@@ -605,20 +606,160 @@ async function createAppServer() {
     res.json({ ok: true });
   });
 
-  app.post('/api/ai/concierge', (req: Request, res: Response) => {
-    const topic = typeof req.body?.topic === 'string' ? req.body.topic.trim().slice(0, 80) : '';
-    const notes: Record<string, string> = {
-      soaps: 'Pair Alphonso Saffron Vit-C (GB-C) with Abyssal Dead Sea Kelp & Valrhona Noir (GB-M) for balanced clarity.',
-      'bath-bombs': 'Follow Garnet Fragaria BHA (GB-S) prep with a mineral wine-kelp soak and marble coffret resting.',
-      'fruit-duos': 'Combine Bright Alphonso Mango, Dark Strawberry BHA, and Dead Sea Seaweed Gelée across your daily ritual.',
-      'category-2': 'Explore archive botanical bars alongside Nocturne Sargassum Dark Choco (GB-SM) evening rituals.',
+  const CURATED_SUMMARIES: Record<
+    string,
+    {
+      headlineEn: string;
+      headlineTh: string;
+      summaryEn: string;
+      summaryTh: string;
+      ritualPairingEn: string;
+      ritualPairingTh: string;
+      moodTagsEn: string[];
+      moodTagsTh: string[];
+    }
+  > = {
+    soaps: {
+      headlineEn: 'Warm Comfort Meets Luminous Silk',
+      headlineTh: 'สัมผัสฟองนุ่มดุจเมฆและกลิ่นหอมโอบกอดใจ',
+      summaryEn:
+        'Thirty 50/50 bars uniting translucent 24k gold-leaf crystal gel with whipped botanical butter—carved to gently polish tired skin and leave a lingering sense of quiet calm.',
+      summaryTh:
+        'คอลเลกชันสบู่ 50/50 ทั้ง 30 สูตร ผสานเจลคริสตัลใสประดับทองคำเปลว 24K และครีมบัตเตอร์นุ่มละมุน แกะร่องขัดผิวอย่างอ่อนโยนเพื่อคืนความชุ่มชื้นและความสบายใจหลังวันอันยาวนาน',
+      ritualPairingEn: 'Coco Mist 50/50 Bar · Himalayan Pink Salt Bomb · Sunlit Mango 50/50 Candle',
+      ritualPairingTh: 'สบู่ Coco Mist 50/50 · บาธบอมบ์เกลือหิมาลายัน · เทียนหอม 50/50 มะม่วงสุก',
+      moodTagsEn: ['50/50 Crystal & Cream', '24k Gold Leaf', 'Carved Scrub Grooves'],
+      moodTagsTh: ['ครึ่งเจลใสครึ่งครีม 50/50', 'ทองคำเปลว 24K', 'ร่องแกะสลักขัดผิว'],
+    },
+    'bath-bombs': {
+      headlineEn: 'Unhurried Mineral Soaks Under Soft Glow',
+      headlineTh: 'ช่วงเวลาแช่น้ำแร่อุ่น คลายความเหนื่อยล้าสู่ความสงบ',
+      summaryEn:
+        'Thirty spiral-grooved spheres dusted with translucent bath salt crystals and 24k gold leaf—melting slowly into silky wine, milk, kelp, and ginseng waters.',
+      summaryTh:
+        'บาธบอมบ์ร่องเกลียว 30 กลิ่น ประดับผลึกเกลือแร่ใสและทองคำเปลว 24K ค่อยๆ ละลายฟองนุ่มพร้อมสารสกัดไวน์ น้ำนม สาหร่ายเคลป์ และโสมเกาหลี ให้ผิวเนียนนุ่มราวผ้าไหม',
+      ritualPairingEn: 'Reserve Merlot Bath Bomb · Cappuccino Dark Bar · Velvet Cacao 50/50 Candle',
+      ritualPairingTh: 'บาธบอมบ์ Reserve Merlot · สบู่คาปูชิโนดาร์ก · เทียนหอม 50/50 ดาร์กโกโก้',
+      moodTagsEn: ['Mineral Salt Crystals', 'Spiral Fast Dissolve', 'Skin-Softening Botanicals'],
+      moodTagsTh: ['ผลึกเกลือแร่สปา', 'ร่องเกลียวละลายไว', 'สารสกัดปลอบประโลมผิว'],
+    },
+    'fruit-duos': {
+      headlineEn: 'Sun-Ripened Orchard Joy & Deep Sea Stillness',
+      headlineTh: 'ความสดใสจากสวนผลไม้และเกลือแร่ทะเลเดดซี',
+      summaryEn:
+        'Bright Alphonso mango Vitamin C jelly, French alpine strawberry cream, and grounding Dead Sea mud & Valrhona dark cacao fused into one effortless morning-to-night ritual.',
+      summaryTh:
+        'ผสานความสดใสของมะม่วงอัลฟองโซ สตรอว์เบอร์รี่ฝรั่งเศส และโคลนทะเลเดดซีคู่ดาร์กช็อกโกแลต เพื่อผลัดผิวให้เปล่งประกายและเติมความผ่อนคลายอย่างสมดุล',
+      ritualPairingEn: 'Mangifera Lumina (5% Vit-C) · Abyssal Dead Sea Mud · Sunlit Mango Candle',
+      ritualPairingTh: 'สบู่มะม่วง Mangifera Lumina · โคลนเดดซีดาร์กช็อกโก · เทียนหอมมะม่วงสุก',
+      moodTagsEn: ['Alphonso Mango Vit-C', 'Mara Strawberry', 'Dead Sea Kelp'],
+      moodTagsTh: ['มะม่วงวิตามินซี', 'สตรอว์เบอร์รี่มารา', 'สาหร่ายทะเลเดดซี'],
+    },
+    'category-2': {
+      headlineEn: 'Vibrant Two-Tone Sanctuary & Complete Library',
+      headlineTh: 'คลังสบู่คู่สีไบรท์ครึ่งใสครึ่งครีมและตำรับครบชุด',
+      summaryEn:
+        'Explore the complete archive anchored by our five signature Bright Duos—each poured strictly 50% jewel-clear crystal gel with 24k gold and 50% opaque botanical cream butter.',
+      summaryTh:
+        'สัมผัสบทกวีสีสันของสบู่ Bright Duo 5 คู่สีที่เทผสานฝั่งเจลใสประดับทองคำเปลว 24K คู่กับฝั่งครีมบัตเตอร์เนื้อเนียนนุ่ม พร้อมคอลเลกชันสบู่และบาธบอมบ์ครบชุด',
+      ritualPairingEn: 'Sunlit Honey & Rose Cream 50/50 · White Peach & Mint 50/50 · Marble Quartet Chest',
+      ritualPairingTh: 'สบู่น้ำผึ้งใส & กุหลาบครีม · พีชใส & มินต์ครีม · หีบหินอ่อน 4 ชิ้น',
+      moodTagsEn: ['1 Side Clear · 1 Side Cream', 'Bright Dual-Accents', 'Heirloom Marble Cases'],
+      moodTagsTh: ['ใสครึ่ง · ครีมครึ่ง 50/50', '5 คู่สีไบรท์', 'หีบหินอ่อนแกะสลัก'],
+    },
+  };
+
+  async function buildAiSummary(topic: string, lang: 'th' | 'en', mood?: string) {
+    const cleanTopic = topic.trim().toLowerCase() || 'soaps';
+    const fallback =
+      CURATED_SUMMARIES[cleanTopic] ||
+      (cleanTopic in CURATED_SUMMARIES ? CURATED_SUMMARIES[cleanTopic] : CURATED_SUMMARIES.soaps);
+
+    const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+    const isValidKey = Boolean(apiKey) && apiKey !== 'MY_GEMINI_API_KEY' && apiKey.length > 12;
+
+    if (isValidKey) {
+      try {
+        const ai = new GoogleGenAI({ apiKey });
+        const targetLangLabel = lang === 'th' ? 'Thai' : 'English';
+        const prompt = [
+          `You are the poetic fragrance & bathing storyteller for GentleBubble by AR in Lad Phrao, Bangkok.`,
+          `Write exclusively in natural, warm, emotionally resonant ${targetLangLabel} for women seeking gentle daily self-care.`,
+          `Key craft facts (keep sensory, NO technical/chemical/3D-mold/biotech words, NO pearls, NO diamonds):`,
+          `- Every soap bar is strictly 50% translucent crystal gel with genuine 24k Yellow or Rose Gold leaf and 50% opaque whipped botanical butter carved with scrub grooves and the GentleBubble emblem.`,
+          `- Bath bombs dissolve smoothly with carved spiral grooves and translucent bath salt crystals.`,
+          `- Marble Chest Quartets hold 1 soap bar + 1 bath bomb + 1 matching 50/50 aromatic candle + 1 natural loofah.`,
+          `Requested collection focus: "${cleanTopic}". Visitor mood note: "${mood || 'evening calm and luminous silk skin'}".`,
+          `Return STRICT JSON only (no markdown fences) with keys:`,
+          `{"headline": "short poetic 4-8 word title", "summary": "2 emotional sentences max 45 words", "ritualPairing": "Soap + Bath Bomb + Candle recommendation on 1 line", "moodTags": ["tag1", "tag2", "tag3"]}`,
+        ].join('\n');
+
+        const response = await ai.models.generateContent({
+          model: 'gemini-4-hydrogen',
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+            temperature: 0.7,
+          },
+        });
+
+        const text = response.text?.trim();
+        if (text) {
+          const parsed = JSON.parse(text) as {
+            headline?: string;
+            summary?: string;
+            ritualPairing?: string;
+            moodTags?: string[];
+          };
+          if (parsed.headline && parsed.summary && parsed.ritualPairing) {
+            return {
+              ok: true,
+              source: 'gemini-4-hydrogen',
+              topic: cleanTopic,
+              headline: String(parsed.headline).slice(0, 140),
+              summary: String(parsed.summary).slice(0, 360),
+              ritualPairing: String(parsed.ritualPairing).slice(0, 220),
+              moodTags: Array.isArray(parsed.moodTags)
+                ? parsed.moodTags.slice(0, 4).map((tag) => String(tag).slice(0, 42))
+                : lang === 'th'
+                  ? fallback.moodTagsTh
+                  : fallback.moodTagsEn,
+            };
+          }
+        }
+      } catch {
+        // Fall through cleanly to curated bilingual editorial summary
+      }
+    }
+
+    return {
+      ok: true,
+      source: 'atelier-curated',
+      topic: cleanTopic,
+      headline: lang === 'th' ? fallback.headlineTh : fallback.headlineEn,
+      summary: lang === 'th' ? fallback.summaryTh : fallback.summaryEn,
+      ritualPairing: lang === 'th' ? fallback.ritualPairingTh : fallback.ritualPairingEn,
+      moodTags: lang === 'th' ? fallback.moodTagsTh : fallback.moodTagsEn,
     };
+  }
+
+  app.post('/api/ai/summarize', async (req: Request, res: Response) => {
+    const topic = typeof req.body?.topic === 'string' ? req.body.topic.trim().slice(0, 80) : 'soaps';
+    const lang: 'th' | 'en' = req.body?.lang === 'th' ? 'th' : 'en';
+    const mood = typeof req.body?.mood === 'string' ? req.body.mood.trim().slice(0, 120) : undefined;
+    const summaryPayload = await buildAiSummary(topic, lang, mood);
+    res.json(summaryPayload);
+  });
+
+  app.post('/api/ai/concierge', async (req: Request, res: Response) => {
+    const topic = typeof req.body?.topic === 'string' ? req.body.topic.trim().slice(0, 80) : 'soaps';
+    const lang: 'th' | 'en' = req.body?.lang === 'th' ? 'th' : 'en';
+    const result = await buildAiSummary(topic, lang);
     res.json({
       ok: true,
-      source: 'atelier-concierge',
-      note:
-        notes[topic] ||
-        'Alphonso Saffron Vit-C (GB-C) paired with Abyssal Dead Sea Mud & Kelp Dark Choco (GB-M).',
+      source: result.source,
+      note: `${result.headline} — ${result.ritualPairing}`,
+      summary: result,
     });
   });
 
@@ -759,6 +900,24 @@ async function createAppServer() {
     }
   });
 
+  // Indexable Google Photos / Google Images gallery photography endpoint
+  const galleryImagesDir = path.resolve(import.meta.dirname, 'src/assets/images');
+  app.get('/gallery-photos/:filename', (req: Request, res: Response) => {
+    const filename = path.basename(String(req.params.filename || ''));
+    if (!/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(filename)) {
+      res.status(404).end();
+      return;
+    }
+    const candidate = path.join(galleryImagesDir, filename);
+    if (!candidate.startsWith(galleryImagesDir) || !fs.existsSync(candidate)) {
+      res.status(404).end();
+      return;
+    }
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('X-Robots-Tag', 'index, follow, max-image-preview:large');
+    res.sendFile(candidate);
+  });
+
   if (!IS_PRODUCTION) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -768,7 +927,23 @@ async function createAppServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(import.meta.dirname, 'dist');
-    app.use(express.static(distDir, { maxAge: '1y', index: false }));
+    app.use(
+      express.static(distDir, {
+        maxAge: '1y',
+        immutable: true,
+        index: false,
+        setHeaders: (res, filePath) => {
+          if (
+            filePath.endsWith('.xml') ||
+            filePath.endsWith('.txt') ||
+            filePath.endsWith('ai-summary.json')
+          ) {
+            res.setHeader('Cache-Control', 'public, max-age=3600');
+            res.setHeader('X-Robots-Tag', 'all');
+          }
+        },
+      }),
+    );
     app.get('*', (_req: Request, res: Response) => {
       const indexFile = path.join(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {

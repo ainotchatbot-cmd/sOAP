@@ -5,66 +5,104 @@
 >
   <url>
     <loc>https://gentlebubblebyar.com/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://gentlebubblebyar.com/assets/aistudio/Royal_Princess_Cameo_Birthday_Card___Blush_Pearl_Elegance_ea750127.jpg</image:loc>
-      <image:title>GentleBubble by AR — 24k Gold Scrub Soaps &amp; Botanical Gelées</image:title>
+      <image:title>GentleBubble by AR — 50/50 24k Gold Scrub Soaps &amp; Vitamin Bath Bombs</image:title>
+      <image:caption>Hand-poured half-translucent botanical scrub soaps with 24k gold leaf, engraved GentleBubble signature, and carved mineral bath bombs crafted in Lad Phrao, Bangkok.</image:caption>
+      <image:geo_location>Lad Phrao, Bangkok, Thailand</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gentlebubblebyar.com/gallery-photos/bright_half_yellow_pink_1796177568959.jpg</image:loc>
+      <image:title>Sunlit Honey Gel &amp; Pink Damask Rose Cream 50/50 Soap</image:title>
+      <image:caption>Half-translucent yellow-gold honey crystal gel fused with opaque blush damask rose cream butter, 24k gold flakes, and carved diagonal grooves.</image:caption>
+      <image:geo_location>Lad Phrao, Bangkok, Thailand</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://gentlebubblebyar.com/gallery-photos/marble_chest_quartet_box_1796143828924.jpg</image:loc>
+      <image:title>4-Piece Carved Marble Chest Ritual Set by GentleBubble by AR</image:title>
+      <image:caption>Carved marble keepsake chest holding a 50/50 24k gold scrub soap, mineral bath bomb, matching 50/50 aromatic candle, and natural loofah scrub.</image:caption>
+      <image:geo_location>Lad Phrao, Bangkok, Thailand</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=soaps</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://gentlebubblebyar.com/gallery-photos/tall_coconut_pearl_1794830255446.jpg</image:loc>
+      <image:title>Coco Mist 50/50 Botanical Scrub Bar with 24k Gold Leaf</image:title>
+      <image:caption>Hand-poured coconut cream and translucent crystal scrub soap bar with diagonal grooves.</image:caption>
+      <image:geo_location>Bangkok, Thailand</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=bath-bombs</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://gentlebubblebyar.com/gallery-photos/bb2_bright_epsom_pink_salt_1794908944906.jpg</image:loc>
+      <image:title>Rose Quartz &amp; Himalayan Pink Salt Engraved Bath Bomb</image:title>
+      <image:caption>Fast-dissolving engraved vitamin bath sphere with translucent mineral salt crystals and 24k gold leaf.</image:caption>
+      <image:geo_location>Bangkok, Thailand</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=fruit-duos</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://gentlebubblebyar.com/gallery-photos/duo_alphonso_mango_bright_1795424502037.jpg</image:loc>
+      <image:title>Mangifera Lumina 50/50 Alphonso Mango &amp; Jasmine Rice Soap</image:title>
+      <image:caption>Half-translucent Alphonso mango Vitamin C crystal soap fused with jasmine rice milk cream and 24k yellow gold leaf.</image:caption>
+      <image:geo_location>Bangkok, Thailand</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=category-2</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://gentlebubblebyar.com/gallery-photos/bright_half_peach_mint_1796177569468.jpg</image:loc>
+      <image:title>White Peach Crystal &amp; Cool Garden Mint 50/50 Bright Duo Soap</image:title>
+      <image:caption>Half translucent peach crystal with 24k rose gold flakes and half whipped mint butter cream.</image:caption>
+      <image:geo_location>Bangkok, Thailand</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=medieval</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=renaissance</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=baroque</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=romanticism</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gentlebubblebyar.com/?category=enlightenment</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
 </urlset>

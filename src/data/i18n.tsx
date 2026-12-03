@@ -285,41 +285,41 @@ export const SOAP_THAI_COPY: Record<string, LocalizedSoapCopy> = {
     creamTitle: 'ซาเบล่ดาร์กช็อกโกแลตและส้มมงคล',
   },
 
-  // BRIGHT-LINE 50/50 TRANSLUCENT DUAL-ACCENT JEWELS (5)
+  // BRIGHT-LINE 50/50 HALF-CRYSTAL & WHIPPED CREAM BUTTER DUOS (5)
   'bright-duo-yellow-pink': {
-    name: 'อัญมณีใสซันลิทเยลโลว์ & บลัชพิงค์ 50/50',
-    themeLabel: 'ไบรท์เจลใสคู่สี · วิตามินซี 4.0% & กุหลาบ',
-    scentMood: 'ส้มยูซุน้ำผึ้งป่าและกุหลาบดามัสก์ฉ่ำโกลว์',
+    name: 'ซันลิทเยลโลว์ใส & ครีมชมพูบลัช 50/50',
+    themeLabel: 'ไบรท์ 50/50 · วิตามินซี 4.0% & เชียบัตเตอร์กุหลาบ',
+    scentMood: 'ส้มยูซุน้ำผึ้งป่าและครีมกุหลาบดามัสก์นุ่มละมุน',
     crystalTitle: 'คริสตัลใสซิตรอนน้ำผึ้งสีเหลือง (50%)',
-    creamTitle: 'คริสตัลใสน้ำกุหลาบดามัสก์ชมพู (50%)',
+    creamTitle: 'ครีมบัตเตอร์กุหลาบดามัสก์สีชมพู (50%)',
   },
   'bright-duo-purple-burgundy': {
-    name: 'อัญมณีใสอเมทิสต์ม่วง & เบอร์กันดี 50/50',
-    themeLabel: 'ไบรท์เจลใสคู่สี · ไนอะซินาไมด์ 3.5% & องุ่นแดง',
-    scentMood: 'ลาเวนเดอร์ออร์คิด มัลเบอร์รี และเบอร์รี่ไวน์',
+    name: 'อเมทิสต์ม่วงใส & ครีมเบอร์กันดี 50/50',
+    themeLabel: 'ไบรท์ 50/50 · ไนอะซินาไมด์ 3.5% & ครีมเบอร์รี่',
+    scentMood: 'ลาเวนเดอร์ออร์คิด มัลเบอร์รี และครีมไวน์เบอร์รี่',
     crystalTitle: 'คริสตัลใสอเมทิสต์ออร์คิดสีม่วง (50%)',
-    creamTitle: 'คริสตัลใสเบอร์กันดีทับทิมองุ่นแดง (50%)',
+    creamTitle: 'ครีมบัตเตอร์เบอร์กันดีทับทิมองุ่นแดง (50%)',
   },
   'bright-duo-navy-olive': {
-    name: 'อัญมณีใสกรมท่าเนวี & เขียวมะกอกโอลีฟ 50/50',
-    themeLabel: 'ไบรท์เจลใสคู่สี · สควาเลน 4.5% & สาหร่ายทะเล',
+    name: 'กรมท่าเนวีใส & ครีมมะกอกโอลีฟ 50/50',
+    themeLabel: 'ไบรท์ 50/50 · สควาเลน 4.5% & บัตเตอร์มะกอก',
     scentMood: 'ใบมะกอกเมดิเตอร์เรเนียน ซีดาร์ และลมทะเล',
     crystalTitle: 'คริสตัลใสอัญชันเนวีสีน้ำเงินลึก (50%)',
-    creamTitle: 'คริสตัลใสใบมะกอกสควาเลนสีเขียวโอลีฟ (50%)',
+    creamTitle: 'ครีมบัตเตอร์ใบมะกอกสควาเลนสีเขียวโอลีฟ (50%)',
   },
   'bright-duo-peach-mint': {
-    name: 'อัญมณีใสพีชคอรัล & ซีโฟมมินต์ 50/50',
-    themeLabel: 'ไบรท์เจลใสคู่สี · แพนทีนอล B5 3.0% & มินต์',
-    scentMood: 'ไวท์พีชฉ่ำหวานและใบสเปียร์มินต์เย็นสบาย',
+    name: 'พีชคอรัลใส & ครีมซีโฟมมินต์ 50/50',
+    themeLabel: 'ไบรท์ 50/50 · แพนทีนอล B5 3.0% & ครีมมินต์',
+    scentMood: 'ไวท์พีชฉ่ำหวานและครีมสเปียร์มินต์เย็นสบาย',
     crystalTitle: 'คริสตัลใสแอปริคอตพีชสีคอรัล (50%)',
-    creamTitle: 'คริสตัลใสสเปียร์มินต์สีฟ้าอมเขียว (50%)',
+    creamTitle: 'ครีมบัตเตอร์สเปียร์มินต์สีฟ้าอมเขียว (50%)',
   },
   'bright-duo-turquoise-amber': {
-    name: 'อัญมณีใสเทอร์ควอยซ์ลากูน & น้ำผึ้งอำพัน 50/50',
-    themeLabel: 'ไบรท์เจลใสคู่สี · ไฮยาลูรอนิค 2.0% & น้ำผึ้งป่า',
+    name: 'น้ำผึ้งอำพันใส & ครีมเทอร์ควอยซ์ 50/50',
+    themeLabel: 'ไบรท์ 50/50 · ไฮยาลูรอนิค 2.0% & ครีมทะเลใส',
     scentMood: 'ละอองทะเลเทอร์ควอยซ์ ดอกส้มเนโรลี และน้ำผึ้งทอง',
-    crystalTitle: 'คริสตัลใสลากูนสีฟ้าเทอร์ควอยซ์ (50%)',
-    creamTitle: 'คริสตัลใสน้ำผึ้งป่าสีทองอำพัน (50%)',
+    crystalTitle: 'คริสตัลใสน้ำผึ้งป่าสีทองอำพัน (50%)',
+    creamTitle: 'ครีมบัตเตอร์ลากูนสีฟ้าเทอร์ควอยซ์ (50%)',
   },
 };
 
@@ -889,6 +889,16 @@ export interface I18nUiStrings {
   brightDuosEyebrow: string;
   brightDuosHeading: string;
   brightDuosSub: string;
+  aiSummaryEyebrow: string;
+  aiSummaryTitle: string;
+  aiSummaryDesc: string;
+  aiSummaryMoodMorning: string;
+  aiSummaryMoodUnwind: string;
+  aiSummaryMoodGift: string;
+  aiSummaryGenerateBtn: string;
+  aiSummaryGeneratingBtn: string;
+  aiSummaryPairingLabel: string;
+  aiSummaryOpenCollectionBtn: string;
 }
 
 const TH_STRINGS: I18nUiStrings = {
@@ -1325,9 +1335,19 @@ const TH_STRINGS: I18nUiStrings = {
   mobileKitsLoofahLabel: 'หีบ & บวบฟรี',
   mobileKitsChestItemsLine: 'สบู่ + บอมบ์ + เทียน + บวบ 1 ชิ้น ในหีบ',
   mobileKitsKitSave: 'ประหยัด ฿150',
-  brightDuosEyebrow: 'ไบรท์ไลน์ 50/50 คริสตัลใสทูโทน',
-  brightDuosHeading: 'อัญมณีสบู่ใสคู่สีซันลิท 50/50',
-  brightDuosSub: 'สบู่เจลใสสองสี 50/50 ประดับทองคำเปลว 24K และร่องแกะสลัก ให้ผิวนุ่มสว่างฉ่ำโกลว์',
+  brightDuosEyebrow: 'ไบรท์ไลน์ 50/50 ครึ่งใสครึ่งครีมทูโทน',
+  brightDuosHeading: 'สบู่คู่สีไบรท์ 50/50 (ครึ่งใส + ครึ่งครีมบัตเตอร์)',
+  brightDuosSub: 'ฝั่งหนึ่งเป็นเจลคริสตัลใสประดับทองคำเปลว 24K คู่ฝั่งครีมบัตเตอร์เนื้อเนียนนุ่มและร่องแกะสลัก',
+  aiSummaryEyebrow: 'สรุปชุดบำรุงผิวตามอารมณ์ของคุณ',
+  aiSummaryTitle: 'ตัวช่วยสรุปคอลเลกชันและจับคู่ 3 ชิ้นโปรด',
+  aiSummaryDesc: 'เลือกอารมณ์ที่ต้องการวันนี้ เพื่อสรุปสบู่ 50/50 บาธบอมบ์ผลึกแร่ และเทียนหอมเข้าคู่ในไม่กี่วินาที',
+  aiSummaryMoodMorning: 'เติมพลังสดใสยามเช้า',
+  aiSummaryMoodUnwind: 'คลายเหนื่อยล้ายามค่ำคืน',
+  aiSummaryMoodGift: 'ของขวัญหีบหินอ่อนหรูหรา',
+  aiSummaryGenerateBtn: 'สรุปชุดที่ใช่สำหรับฉัน',
+  aiSummaryGeneratingBtn: 'กำลังสรุปกลิ่นหอม...',
+  aiSummaryPairingLabel: 'เซ็ตแนะนำ (สบู่ + บาธบอมบ์ + เทียนหอม)',
+  aiSummaryOpenCollectionBtn: 'ไปยังคอลเลกชันนี้',
 };
 
 const EN_STRINGS: I18nUiStrings = {
@@ -1764,9 +1784,19 @@ const EN_STRINGS: I18nUiStrings = {
   mobileKitsLoofahLabel: 'Chest & Loofah',
   mobileKitsChestItemsLine: 'Includes Bar + Bomb + Candle + Loofah Inside Chest',
   mobileKitsKitSave: 'Save ฿150',
-  brightDuosEyebrow: 'Bright-Line 50/50 Translucent Duos',
-  brightDuosHeading: 'Sunlit Dual-Accent Translucent Jewels',
-  brightDuosSub: 'Two-tone 50/50 translucent botanical soaps adorned with 24k gold leaf and carved grooves for luminous, dewy skin.',
+  brightDuosEyebrow: 'Bright 50/50 Half-Crystal & Cream',
+  brightDuosHeading: 'Dual-Accent 50/50 Half-Crystal Soaps',
+  brightDuosSub: 'One half translucent botanical crystal with 24k gold leaf paired with one half opaque whipped cream butter.',
+  aiSummaryEyebrow: 'Instant Ritual Summary',
+  aiSummaryTitle: 'Curated Scent Brief & 3-Piece Bath Pairing',
+  aiSummaryDesc: 'Pick a bathing mood for an instant poetic summary matching our 50/50 soaps, mineral bath bombs, and 50/50 candles.',
+  aiSummaryMoodMorning: 'Morning Radiance',
+  aiSummaryMoodUnwind: 'Evening Silk Unwind',
+  aiSummaryMoodGift: 'Heirloom Marble Gift',
+  aiSummaryGenerateBtn: 'Summarize Ritual',
+  aiSummaryGeneratingBtn: 'Summarizing...',
+  aiSummaryPairingLabel: 'Curated 3-Piece Pairing',
+  aiSummaryOpenCollectionBtn: 'Explore Collection',
 };
 
 export const PRESET_LABELS_TH: Record<DreamPresetId, string> = {
@@ -1939,13 +1969,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = t.documentTitle;
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
       // Ignore storage access failures
     }
-  }, [lang, t.documentTitle]);
+  }, [lang]);
 
   useEffect(() => {
     return () => {

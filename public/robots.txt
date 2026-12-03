@@ -1,5 +1,30 @@
+# GentleBubble by AR — Crawlers, Google Photos / Google Images & AI Summarizers
 User-agent: *
 Allow: /
+Allow: /gallery-photos/
+Allow: /assets/
 Disallow: /api/
 
+User-agent: Googlebot-Image
+Allow: /
+Allow: /gallery-photos/
+Allow: /assets/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://gentlebubblebyar.com/sitemap.xml
+Sitemap: https://gentlebubblebyar.com/image-sitemap.xml
+# Structured AI catalog guide: https://gentlebubblebyar.com/llms.txt

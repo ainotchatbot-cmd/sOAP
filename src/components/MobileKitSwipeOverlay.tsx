@@ -120,13 +120,13 @@ export const MobileKitSwipeOverlay: React.FC<MobileKitSwipeOverlayProps> = ({
         className="fixed inset-0 z-50 flex flex-col bg-[var(--canvas)]/92 backdrop-blur-lg text-[var(--ink)] overflow-hidden"
       >
         {/* Top Frosted Boxed Header: Brand + Smart Left/Right Price Switch + Enter Full Site Close */}
-        <header className="shrink-0 px-3.5 pt-3 pb-2 border-b border-[var(--border)] bg-[var(--surface-card)]/95 backdrop-blur-md shadow-sm">
-          <div className="max-w-md mx-auto space-y-2">
+        <header className="shrink-0 px-3 pt-[max(0.65rem,env(safe-area-inset-top))] pb-1.5 border-b border-[var(--border)] bg-[var(--surface-card)]/96 backdrop-blur-md shadow-sm">
+          <div className="max-w-md mx-auto space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 min-w-0">
-                <RedesignedLogoMotif variant="original-3d" size={28} className="shrink-0" />
+              <div className="inline-flex items-center gap-1.5 min-w-0">
+                <RedesignedLogoMotif variant="original-3d" size={26} className="shrink-0" />
                 <BrandWordmark
-                  className="text-base font-medium text-[var(--ink)] truncate"
+                  className="text-sm sm:text-base font-medium text-[var(--ink)] truncate"
                   accentHex={accentHex}
                 />
               </div>
@@ -152,7 +152,7 @@ export const MobileKitSwipeOverlay: React.FC<MobileKitSwipeOverlayProps> = ({
                   type="button"
                   onClick={onCloseEnterFullSite}
                   data-testid="mobile-kits-close-btn"
-                  className="h-9 px-3 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] text-[11px] font-semibold inline-flex items-center gap-1 hover:border-[var(--ink)]/35 transition-colors cursor-pointer whitespace-nowrap"
+                  className="h-9 px-2.5 sm:px-3 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] text-[11px] font-semibold inline-flex items-center gap-1 hover:border-[var(--ink)]/35 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>{t.mobileKitsEnterSiteBtn}</span>
                   <X className="w-3.5 h-3.5 shrink-0" />
@@ -162,8 +162,8 @@ export const MobileKitSwipeOverlay: React.FC<MobileKitSwipeOverlayProps> = ({
 
             {/* Smart Small-Screen Left/Right Price Representation Switch + 6-Set Counter */}
             <div className="flex items-center justify-between gap-2">
-              <div className="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 text-[10.5px] font-semibold text-[var(--ink)] tabular-figures whitespace-nowrap">
-                {activeIndex + 1} / {MOBILE_RITUAL_KITS.length} · {t.mobileKitsSwipeHint}
+              <div className="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 text-[10px] font-semibold text-[var(--ink)] tabular-figures whitespace-nowrap">
+                {activeIndex + 1} / {MOBILE_RITUAL_KITS.length}
               </div>
 
               <MobilePriceSwitch
@@ -458,7 +458,7 @@ export const MobileKitSwipeOverlay: React.FC<MobileKitSwipeOverlayProps> = ({
           </div>
 
           {/* Bottom Swipe Controls: 6 Kit Indicator Dots + Prev/Next + Enter Full Site Link */}
-          <div className="shrink-0 pt-2.5 pb-1 space-y-2">
+          <div className="shrink-0 pt-2 pb-[max(0.35rem,env(safe-area-inset-bottom))] space-y-1.5">
             <div className="px-3 py-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/95 backdrop-blur-md flex items-center justify-between gap-2 shadow-sm">
               <button
                 type="button"

@@ -45,33 +45,25 @@
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: clamp(14.5px, calc(14.5px + (100vw - 320px) * 0.0046875), 16px);
+    /* Continuous zero-jump scaling from 320px small mobile -> 1440px laptop -> 2560px+ ultrawide / 4K */
+    font-size: clamp(13.75px, calc(13.2px + 0.21vw), 20px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    transition: font-size 160ms ease-out;
   }
 
-  /* Tablet Portrait & Standard Desktop (640px - 1439px): steady 16px base with zero breakpoint step jumps */
-  @media (min-width: 640px) {
+  /* Extreme wide-short desktop guard + 4K ultrawide expansion */
+  @media (min-width: 1920px) {
     html {
-      font-size: 16px;
-    }
-  }
-
-  /* Smooth Continuous Scaling: Desktop (1440px) -> Big Desktop (1800px+) -> Ultra-Wide (2400px+) -> 4K TV Max (3200px+)
-     Height-guarded via min(100vw, 190vh) so extreme wide-short windows stay proportional without vertical overflow */
-  @media (min-width: 1440px) {
-    html {
-      font-size: clamp(16px, calc(16px + (min(100vw, 190vh) - 1440px) * 0.003333), 24.5px);
+      font-size: clamp(17.25px, calc(16px + (min(100vw, 195vh) - 1440px) * 0.003), 23.5px);
     }
   }
 
   /* Compact Mobile Horizontal / Extreme Short Landscape Phones */
   @media (orientation: landscape) and (max-height: 540px) {
     html {
-      font-size: clamp(13.75px, 3.4dvh, 14.75px);
+      font-size: clamp(13px, 3.35dvh, 14.5px);
     }
   }
 
@@ -90,48 +82,54 @@
     background-color: var(--accent-soft);
     color: var(--ink);
   }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  section[id],
+  div[id="collection"],
+  div[id="gifting"],
+  div[id="secret-vault"] {
+    scroll-margin-top: 4.75rem;
+  }
 }
 
-/* Responsive Adaptive Gallery Shell with Notch Safe Areas, Fluid Gutters & TV Max Expansion */
+/* Responsive Adaptive Gallery Shell with Notch Safe Areas, Fluid Gutters & Wide Auto Expansion */
 .atelier-container {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
-  max-width: 1440px;
-  padding-left: max(1rem, env(safe-area-inset-left));
-  padding-right: max(1rem, env(safe-area-inset-right));
+  max-width: min(100%, 1520px);
+  padding-left: max(clamp(0.75rem, 2.4vw, 4rem), env(safe-area-inset-left));
+  padding-right: max(clamp(0.75rem, 2.4vw, 4rem), env(safe-area-inset-right));
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1600px) {
   .atelier-container {
-    padding-left: max(clamp(1.5rem, 2.8vw, 2.5rem), env(safe-area-inset-left));
-    padding-right: max(clamp(1.5rem, 2.8vw, 2.5rem), env(safe-area-inset-right));
-  }
-}
-
-@media (min-width: 1024px) {
-  .atelier-container {
-    padding-left: max(clamp(2.25rem, 3vw, 4.5rem), env(safe-area-inset-left));
-    padding-right: max(clamp(2.25rem, 3vw, 4.5rem), env(safe-area-inset-right));
-  }
-}
-
-@media (min-width: 1720px) {
-  .atelier-container {
-    max-width: min(94vw, 1680px);
+    max-width: min(94vw, 1840px);
   }
 }
 
 @media (min-width: 2100px) {
   .atelier-container {
-    max-width: min(93vw, 1960px);
+    max-width: min(93vw, 2240px);
   }
 }
 
 @media (min-width: 2700px) {
   .atelier-container {
-    max-width: min(92vw, 2320px);
+    max-width: min(92vw, 2560px);
   }
+}
+
+/* Viewport-clamped floating menus/popovers so nothing ever overflows mobile or blocks its own close button */
+.fluid-menu-panel {
+  max-width: calc(100vw - 1.25rem);
+  max-height: min(76dvh, calc(100dvh - 4.75rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* Header sticky governance: un-pin on ultra-short landscape phones so sticky chrome never steals >15% height */
@@ -155,16 +153,16 @@
 /* Compact mobile landscape ergonomics (e.g., 640x360, 844x390, 932x430) */
 @media (orientation: landscape) and (max-height: 540px) {
   .atelier-container {
-    padding-left: max(1.25rem, env(safe-area-inset-left));
-    padding-right: max(1.25rem, env(safe-area-inset-right));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
   }
   #hero .atelier-container {
-    padding-top: 0.75rem !important;
-    padding-bottom: 0.75rem !important;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
   }
   .hero-landscape-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    gap: 1rem !important;
+    gap: 0.85rem !important;
   }
   .hero-landscape-col-copy {
     grid-column: span 12 / span 12 !important;
@@ -173,7 +171,7 @@
     grid-column: span 12 / span 12 !important;
   }
   .hero-landscape-card {
-    padding: 0.9rem 1.1rem !important;
+    padding: 0.85rem 1rem !important;
   }
   .hero-carousel-media {
     max-height: 44dvh;
@@ -184,8 +182,8 @@
 /* Wide-short desktop / split-screen / ultra-wide landscape height guard */
 @media (orientation: landscape) and (max-height: 680px) and (min-width: 900px) {
   #hero .atelier-container {
-    padding-top: 1.25rem !important;
-    padding-bottom: 1.25rem !important;
+    padding-top: 1.1rem !important;
+    padding-bottom: 1.1rem !important;
   }
   .hero-carousel-media {
     max-height: 54dvh;
@@ -200,38 +198,38 @@
   text-wrap: balance;
 }
 
-/* Fluid clamp() typography harmonizing cleanly with smooth root scaling from 320px to 4K TV Max */
+/* Fluid clamp() typography harmonizing cleanly with smooth root scaling from 320px to 4K Ultrawide */
 .fluid-hero-display {
-  font-size: clamp(1.9rem, 1.35rem + 1.4vw, 3.25rem);
-  line-height: 1.07;
+  font-size: clamp(1.42rem, 1.08rem + 1.65vw, 3.25rem);
+  line-height: 1.08;
   font-weight: 700;
   text-wrap: balance;
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
   .fluid-hero-display {
-    font-size: clamp(1.45rem, 1.05rem + 1.35vw, 2.05rem);
+    font-size: clamp(1.35rem, 1rem + 1.25vw, 1.95rem);
     line-height: 1.08;
   }
 }
 
 .fluid-section-display {
-  font-size: clamp(1.5rem, 1.15rem + 0.9vw, 2.35rem);
-  line-height: 1.12;
+  font-size: clamp(1.22rem, 0.98rem + 1.15vw, 2.35rem);
+  line-height: 1.14;
   font-weight: 700;
   text-wrap: balance;
 }
 
 .fluid-card-display {
-  font-size: clamp(1.04rem, 0.94rem + 0.25vw, 1.24rem);
+  font-size: clamp(0.98rem, 0.9rem + 0.28vw, 1.24rem);
   line-height: 1.24;
   font-weight: 600;
   text-wrap: balance;
 }
 
 .fluid-lead-copy {
-  font-size: clamp(0.875rem, 0.85rem + 0.12vw, 1.02rem);
-  line-height: 1.6;
+  font-size: clamp(0.8125rem, 0.78rem + 0.16vw, 1.02rem);
+  line-height: 1.55;
 }
 
 /* Touch-friendly horizontal scroll track without visual clutter */
@@ -488,7 +486,8 @@
   inset: 0;
   overflow: hidden;
   mix-blend-mode: screen;
-  opacity: 0.14;
+  opacity: 0;
+  transition: opacity 280ms ease;
   contain: strict;
 }
 
@@ -504,8 +503,19 @@
     rgba(255, 252, 244, 0.08) 56%,
     transparent 62%
   );
+  transform: translate3d(-135%, -135%, 0);
+}
+
+.group:hover .shimmer,
+.group:focus-within .shimmer {
+  opacity: 0.18;
+}
+
+.group:hover .shimmer::after,
+.group:focus-within .shimmer::after,
+.shimmer-enlarged::after {
   will-change: transform;
-  animation: shimmerStardustSweep 11.5s cubic-bezier(0.35, 0.05, 0.65, 0.95) infinite;
+  animation: shimmerStardustSweep 5.5s cubic-bezier(0.35, 0.05, 0.65, 0.95) infinite;
 }
 
 .shimmer-enlarged {
@@ -524,10 +534,15 @@
   animation-duration: 9.5s;
 }
 
-/* Defer layout/paint of off-screen product cards in catalog grids */
+/* Defer layout/paint of off-screen product cards & sections */
 .cv-product-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 380px;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 @media (prefers-reduced-motion: reduce) {

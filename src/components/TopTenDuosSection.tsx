@@ -7,6 +7,7 @@ import {
   BRIGHT_5050_LINE,
   DARK_5050_LINE,
   formatThb,
+  getSoapGoldLeafType,
   HOLIDAY_EDITION_LINE,
   MARBLE_CASSETTE_SETS,
   MarbleCassetteEdition,
@@ -19,6 +20,8 @@ import { getSoapActivePercentText, getSoapSideBadges } from '../data/fruitDuosCa
 import { useLanguage } from '../data/i18n';
 import { getPoeticSoapMood } from '../data/poeticMoods';
 import { getDeterministicItemSoldBase } from '../services/atelierStoreService';
+import { type CatalogSortMode, sortCatalogItems } from '../utils/catalogSort';
+import { CatalogSortControl } from './CatalogSortControl';
 import { ResilientImage } from './ResilientImage';
 import { InlayGlyph } from './InlayGlyph';
 import { SoapSideEmblems } from './SoapSideEmblems';
@@ -320,13 +323,14 @@ export const TopTenDuosSection: React.FC<TopTenDuosSectionProps> = memo(({
   onAddToBag,
   onAddMarbleSuiteToBag,
 }) => {
-  const { lang, t, getCaseDisplay } = useLanguage();
+  const { lang, t, getCaseDisplay, getSoapDisplay } = useLanguage();
   const [internalViewFilter, setInternalViewFilter] = useState<ViewColumnFilter>('parallel');
   const viewFilter = activeLineFilter ?? internalViewFilter;
   const setViewFilter = (next: ViewColumnFilter) => {
     setInternalViewFilter(next);
     onChangeLineFilter?.(next);
   };
+  const [sortMode, setSortMode] = useState<CatalogSortMode>('curated');
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [sizeTierMap, setSizeTierMap] = useState<Record<string, SoapSizeTier>>({});
   const [addedId, setAddedId] = useState<string | null>(null);
@@ -334,15 +338,40 @@ export const TopTenDuosSection: React.FC<TopTenDuosSectionProps> = memo(({
 
   const isCappedToFeaturedSix = !isTvMode;
 
-  const darkColumnSoaps = isCappedToFeaturedSix
-    ? DARK_5050_LINE.slice(0, viewFilter === 'parallel' ? 2 : 6)
-    : DARK_5050_LINE;
-  const brightColumnSoaps = isCappedToFeaturedSix
-    ? BRIGHT_5050_LINE.slice(0, viewFilter === 'parallel' ? 2 : 6)
-    : BRIGHT_5050_LINE;
-  const holidayColumnSoaps = isCappedToFeaturedSix
-    ? HOLIDAY_EDITION_LINE.slice(0, viewFilter === 'parallel' ? 2 : 6)
-    : HOLIDAY_EDITION_LINE;
+  const sortSoapList = (list: SoapCreation[]) =>
+    sortCatalogItems(list, sortMode, (soap) => {
+      const tier = sizeTierMap[soap.id] ?? 'full';
+      const unitPrice =
+        tier === 'small'
+          ? soap.slice100gUsd
+          : tier === 'mega'
+            ? soap.hugeBlockThb ?? SOAP_PRICE_TIERS.mega
+            : soap.priceUsd;
+      return {
+        id: soap.id,
+        name: getSoapDisplay(soap).name,
+        price: unitPrice,
+        soldCount: getDeterministicItemSoldBase(soap.id) + (itemSoldDeltas[soap.id] ?? 0),
+        scentIntensity: soap.scentIntensity,
+        goldToneRank: getSoapGoldLeafType(soap) === 'rose-gold' ? 0 : 1,
+      };
+    });
+
+  const darkColumnSoaps = sortSoapList(
+    isCappedToFeaturedSix
+      ? DARK_5050_LINE.slice(0, viewFilter === 'parallel' ? 2 : 6)
+      : DARK_5050_LINE,
+  );
+  const brightColumnSoaps = sortSoapList(
+    isCappedToFeaturedSix
+      ? BRIGHT_5050_LINE.slice(0, viewFilter === 'parallel' ? 2 : 6)
+      : BRIGHT_5050_LINE,
+  );
+  const holidayColumnSoaps = sortSoapList(
+    isCappedToFeaturedSix
+      ? HOLIDAY_EDITION_LINE.slice(0, viewFilter === 'parallel' ? 2 : 6)
+      : HOLIDAY_EDITION_LINE,
+  );
 
   const handleAdd = (soap: SoapCreation, e: React.MouseEvent<HTMLButtonElement>) => {
     const qty = quantities[soap.id] ?? 1;
@@ -399,11 +428,11 @@ export const TopTenDuosSection: React.FC<TopTenDuosSectionProps> = memo(({
       id="collection"
       className="relative z-10 border-b border-[var(--border)] bg-transparent text-[var(--ink)] transition-colors duration-300"
     >
-      <div className="atelier-container py-10 lg:py-14 2xl:py-16 space-y-7">
+      <div className="atelier-container py-6 sm:py-10 lg:py-14 2xl:py-16 space-y-5 sm:space-y-7">
         {/* Clean Boxed Editorial Section Header */}
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]/94 backdrop-blur-md p-3.5 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
+          <div className="space-y-0.5 sm:space-y-1">
+            <p className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: accentHex }}>
               {t.collectionEyebrow}
             </p>
             <h2 className="marshmallow-text font-serif fluid-section-display text-[var(--ink)]">
@@ -411,7 +440,7 @@ export const TopTenDuosSection: React.FC<TopTenDuosSectionProps> = memo(({
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start lg:self-end shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-start lg:self-end">
             <div
               role="tablist"
               aria-label={t.collectionHeading}
@@ -433,7 +462,7 @@ export const TopTenDuosSection: React.FC<TopTenDuosSectionProps> = memo(({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setViewFilter(tab.id)}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     style={{
                       backgroundColor: isSelected ? accentHex : 'transparent',
                       color: isSelected ? accentTextHex : 'var(--muted)',
@@ -445,9 +474,16 @@ export const TopTenDuosSection: React.FC<TopTenDuosSectionProps> = memo(({
               })}
             </div>
 
+            <CatalogSortControl
+              value={sortMode}
+              onChange={setSortMode}
+              accentHex={accentHex}
+              compact
+            />
+
             <a
               href="#gifting"
-              className="text-xs font-semibold hover:underline transition-opacity whitespace-nowrap shrink-0"
+              className="hidden sm:inline text-xs font-semibold hover:underline transition-opacity whitespace-nowrap shrink-0"
               style={{ color: accentHex }}
             >
               {t.marbleCasesQuickTab} →
