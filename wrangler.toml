@@ -19,7 +19,7 @@ run_worker_first = ["/api/*", "/sitemap.xml", "/robots.txt"]
 [[d1_databases]]
 binding = "DB"
 database_name = "gentlebubble_atelier_db"
-database_id = "gentlebubble-d1-bind-in-cloudflare-dashboard"
+database_id = "1af1cebf-77b1-47b0-8958-84c321bf0811"
 migrations_dir = "migrations"
 
 [ai]
